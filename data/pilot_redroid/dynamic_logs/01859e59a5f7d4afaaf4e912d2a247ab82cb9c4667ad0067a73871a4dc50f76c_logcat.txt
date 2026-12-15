@@ -1,0 +1,21 @@
+--------- beginning of main
+12-14 21:35:14.230  1815  1815 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:35:14.230  1815  1815 W com.trdos.core: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:35:14.277  1815  1815 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:35:14.278  1815  1815 I com.trdos.core: The ClassLoaderContext is a special shared library.
+12-14 21:35:14.287  1815  1815 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:14.287  1815  1815 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:14.315  1815  1815 I System.out: -AV-
+12-14 21:35:14.324  1815  1815 I System.out: -AV-
+12-14 21:35:14.347  1815  1815 I Gralloc4: mapper 4.x is not supported
+12-14 21:35:14.347  1815  1815 W Gralloc3: mapper 3.x is not supported
+12-14 21:35:14.392  1815  1862 I System.out: -AV-
+12-14 21:35:17.545  1815  1815 I System.out: -AV-
+12-14 21:35:17.547  1815  1815 I System.out: -AV-
+12-14 21:35:21.574  1815  1862 I System.out: -AV-
+12-14 21:36:04.439  1815  1862 I System.out: -AV-
+12-14 21:36:15.656  1815  1862 I System.out: -AV-
+12-14 21:36:54.470  1815  1862 I System.out: -AV-
+12-14 21:37:01.669  1815  1862 I System.out: -AV-
+12-14 21:37:44.520  1815  1862 I System.out: -AV-
+12-14 21:37:45.574  1815  1862 I System.out: -AV-

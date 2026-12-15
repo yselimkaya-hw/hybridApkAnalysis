@@ -1,0 +1,40 @@
+--------- beginning of main
+12-14 21:32:19.834  1707  1707 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:32:19.836  1707  1707 W ggican.timer: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:32:19.854  1707  1707 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:32:19.855  1707  1707 I ggican.timer: The ClassLoaderContext is a special shared library.
+12-14 21:32:19.858  1707  1707 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:19.858  1707  1707 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:20.333  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:32:20.375  1707  1707 I TetheringManager: registerTetheringEventCallback:ggican.timer
+12-14 21:32:20.390  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:32:20.391  1707  1707 D APP_SDK : App_Pid is setted by manifest, the value is: qq
+12-14 21:32:20.415  1707  1707 D APP_SDK : The net is: ethernet
+12-14 21:32:20.490  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:32:20.492  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:32:21.077  1707  1862 I Gralloc4: mapper 4.x is not supported
+12-14 21:32:21.078  1707  1862 W Gralloc3: mapper 3.x is not supported
+--------- beginning of system
+12-14 21:32:23.631  1707  1707 W ViewRootImpl[StopWatchActivity]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=50817, downTime=50817, deviceId=-1, source=0x101, displayId=-1 }
+12-14 21:32:23.631  1707  1707 I chatty  : uid=10116(ggican.timer) identical 1 line
+12-14 21:32:23.631  1707  1707 W ViewRootImpl[StopWatchActivity]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=50817, downTime=50817, deviceId=-1, source=0x101, displayId=-1 }
+12-14 21:32:34.897  1707  1707 D CompatibilityChangeReporter: Compat change id reported: 147798919; UID 10116; state: DISABLED
+12-14 21:32:34.898  1707  1968 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:32:44.918  1707  1968 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:32:44.921  1707  1968 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:32:44.974  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:33:21.251  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:33:24.756  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:33:24.790  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:33:24.790  1707  1707 D APP_SDK : App_Pid is setted by manifest, the value is: qq
+12-14 21:33:24.798  1707  1707 D APP_SDK : The net is: ethernet
+12-14 21:33:24.806  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:33:24.806  1707  1707 D APP_SDK : AppId is setted by manifest, the value is: 48d6c677fde9452c6ddc821161e79de2
+12-14 21:33:25.337  1707  1725 W MediaPlayer-JNI: MediaPlayer finalized without being released
+12-14 21:33:25.342  1707  1725 W System  : A resource failed to call dispose. 
+12-14 21:33:25.344  1707  1725 W MediaPlayer-JNI: MediaPlayer finalized without being released
+12-14 21:33:34.198  1707  1707 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-14 21:34:16.079  1707  1707 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-14 21:34:18.504  1707  1707 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-14 21:34:27.118  1707  1707 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-14 21:35:18.829  1707  1707 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.

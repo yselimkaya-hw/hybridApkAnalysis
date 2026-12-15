@@ -1,0 +1,9 @@
+--------- beginning of main
+12-14 21:35:34.198  1753  1753 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:35:34.199  1753  1753 W xd.kdygua.kghv: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:35:34.200  1753  1753 I ndk_translation: Initialized NDK translation (armv7l)
+12-14 21:35:34.370  1753  1753 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:35:34.372  1753  1753 I xd.kdygua.kghv: The ClassLoaderContext is a special shared library.
+12-14 21:35:34.403  1753  1753 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:34.403  1753  1753 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:34.737  1753  1862 I TetheringManager: registerTetheringEventCallback:vaxd.kdygua.kghvb

@@ -1,0 +1,397 @@
+{
+  "runs": 49,
+  "per_class": {
+    "Benign": 11,
+    "Adware": 10,
+    "Banking": 7,
+    "SMS": 11,
+    "Riskware": 10
+  },
+  "rows": [
+    {
+      "kapsam": "Tümü",
+      "metrik": "Syscall kapsama (300 sn'ye göre) %",
+      "60s": 53.6,
+      "180s": 78.8,
+      "300s": 100.0
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Ort. syscall sayısı",
+      "60s": 4939.3,
+      "180s": 10970.5,
+      "300s": 16119.6
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Ort. logcat satırı",
+      "60s": 417.6,
+      "180s": 618.1,
+      "300s": 797.0
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Ağ bağlantısı yapan APK %",
+      "60s": 22.9,
+      "180s": 25.0,
+      "300s": 27.1
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Ort. farklı uzak IP",
+      "60s": 0.3,
+      "180s": 0.3,
+      "300s": 0.4
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Kabuk komutu çalıştıran APK %",
+      "60s": 4.2,
+      "180s": 4.2,
+      "300s": 4.2
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Hassas dosyaya erişen APK %",
+      "60s": 83.3,
+      "180s": 83.3,
+      "300s": 83.3
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Emülatör/analiz kontrolü yapan APK %",
+      "60s": 16.7,
+      "180s": 16.7,
+      "300s": 16.7
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "Reklam SDK logu üreten APK %",
+      "60s": 20.4,
+      "180s": 20.4,
+      "300s": 20.4
+    },
+    {
+      "kapsam": "Tümü",
+      "metrik": "SMS/telefon logu üreten APK %",
+      "60s": 22.4,
+      "180s": 24.5,
+      "300s": 24.5
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Ort. syscall sayısı",
+      "60s": 7498.1,
+      "180s": 16570.9,
+      "300s": 26123.7
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Ort. logcat satırı",
+      "60s": 193.1,
+      "180s": 319.5,
+      "300s": 373.4
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Ağ bağlantısı yapan APK %",
+      "60s": 27.3,
+      "180s": 27.3,
+      "300s": 36.4
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Ort. farklı uzak IP",
+      "60s": 0.3,
+      "180s": 0.3,
+      "300s": 0.4
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Kabuk komutu çalıştıran APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Hassas dosyaya erişen APK %",
+      "60s": 90.9,
+      "180s": 90.9,
+      "300s": 90.9
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Emülatör/analiz kontrolü yapan APK %",
+      "60s": 18.2,
+      "180s": 18.2,
+      "300s": 18.2
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "Reklam SDK logu üreten APK %",
+      "60s": 36.4,
+      "180s": 36.4,
+      "300s": 36.4
+    },
+    {
+      "kapsam": "Benign",
+      "metrik": "SMS/telefon logu üreten APK %",
+      "60s": 27.3,
+      "180s": 27.3,
+      "300s": 27.3
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Ort. syscall sayısı",
+      "60s": 4652.3,
+      "180s": 10510.6,
+      "300s": 13159.3
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Ort. logcat satırı",
+      "60s": 288.5,
+      "180s": 721.8,
+      "300s": 1091.1
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Ağ bağlantısı yapan APK %",
+      "60s": 33.3,
+      "180s": 44.4,
+      "300s": 44.4
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Ort. farklı uzak IP",
+      "60s": 0.3,
+      "180s": 0.4,
+      "300s": 0.4
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Kabuk komutu çalıştıran APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Hassas dosyaya erişen APK %",
+      "60s": 88.9,
+      "180s": 88.9,
+      "300s": 88.9
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Emülatör/analiz kontrolü yapan APK %",
+      "60s": 33.3,
+      "180s": 33.3,
+      "300s": 33.3
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "Reklam SDK logu üreten APK %",
+      "60s": 60.0,
+      "180s": 60.0,
+      "300s": 60.0
+    },
+    {
+      "kapsam": "Adware",
+      "metrik": "SMS/telefon logu üreten APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Ort. syscall sayısı",
+      "60s": 3697.3,
+      "180s": 8450.0,
+      "300s": 13266.7
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Ort. logcat satırı",
+      "60s": 139.1,
+      "180s": 174.1,
+      "300s": 206.7
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Ağ bağlantısı yapan APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Ort. farklı uzak IP",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Kabuk komutu çalıştıran APK %",
+      "60s": 14.3,
+      "180s": 14.3,
+      "300s": 14.3
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Hassas dosyaya erişen APK %",
+      "60s": 85.7,
+      "180s": 85.7,
+      "300s": 85.7
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Emülatör/analiz kontrolü yapan APK %",
+      "60s": 14.3,
+      "180s": 14.3,
+      "300s": 14.3
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "Reklam SDK logu üreten APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "Banking",
+      "metrik": "SMS/telefon logu üreten APK %",
+      "60s": 28.6,
+      "180s": 28.6,
+      "300s": 28.6
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Ort. syscall sayısı",
+      "60s": 1222.3,
+      "180s": 4684.3,
+      "300s": 6502.3
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Ort. logcat satırı",
+      "60s": 65.9,
+      "180s": 135.5,
+      "300s": 199.5
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Ağ bağlantısı yapan APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Ort. farklı uzak IP",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Kabuk komutu çalıştıran APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Hassas dosyaya erişen APK %",
+      "60s": 63.6,
+      "180s": 63.6,
+      "300s": 63.6
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Emülatör/analiz kontrolü yapan APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "Reklam SDK logu üreten APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "SMS",
+      "metrik": "SMS/telefon logu üreten APK %",
+      "60s": 18.2,
+      "180s": 27.3,
+      "300s": 27.3
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Ort. syscall sayısı",
+      "60s": 7341.1,
+      "180s": 13903.0,
+      "300s": 20355.6
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Ort. logcat satırı",
+      "60s": 1375.4,
+      "180s": 1684.3,
+      "300s": 2039.4
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Ağ bağlantısı yapan APK %",
+      "60s": 50.0,
+      "180s": 50.0,
+      "300s": 50.0
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Ort. farklı uzak IP",
+      "60s": 0.9,
+      "180s": 0.9,
+      "300s": 0.9
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Kabuk komutu çalıştıran APK %",
+      "60s": 10.0,
+      "180s": 10.0,
+      "300s": 10.0
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Hassas dosyaya erişen APK %",
+      "60s": 90.0,
+      "180s": 90.0,
+      "300s": 90.0
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Emülatör/analiz kontrolü yapan APK %",
+      "60s": 20.0,
+      "180s": 20.0,
+      "300s": 20.0
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "Reklam SDK logu üreten APK %",
+      "60s": 0.0,
+      "180s": 0.0,
+      "300s": 0.0
+    },
+    {
+      "kapsam": "Riskware",
+      "metrik": "SMS/telefon logu üreten APK %",
+      "60s": 40.0,
+      "180s": 40.0,
+      "300s": 40.0
+    }
+  ]
+}

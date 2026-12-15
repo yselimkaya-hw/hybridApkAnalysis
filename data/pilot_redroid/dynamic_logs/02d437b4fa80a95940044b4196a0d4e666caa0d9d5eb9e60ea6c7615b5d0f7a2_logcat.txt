@@ -1,0 +1,94 @@
+--------- beginning of main
+12-14 21:32:11.631  1873  1873 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:32:11.634  1873  1873 W Hard.Rock.musi: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:32:11.651  1873  1873 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:32:11.653  1873  1873 I Hard.Rock.musi: The ClassLoaderContext is a special shared library.
+12-14 21:32:11.662  1873  1873 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:11.662  1873  1873 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:11.679  1873  1873 I GMPM    : App measurement is starting up, version: 8487
+12-14 21:32:11.679  1873  1873 I GMPM    : To enable debug logging run: adb shell setprop log.tag.GMPM VERBOSE
+12-14 21:32:11.717  1873  1873 E GMPM    : GoogleService failed to initialize, status: 10, Missing an expected resource: 'R.string.google_app_id' for initializing Google services.  Possible causes are missing google-services.json or com.google.gms.google-services gradle plugin.
+12-14 21:32:11.717  1873  1873 E GMPM    : Scheduler not set. Not logging error/warn.
+12-14 21:32:11.763  1873  1901 E GMPM    : Uploading is not possible. App measurement disabled
+12-14 21:32:11.875  1873  1873 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10116; state: DISABLED
+12-14 21:32:11.896  1873  1873 W GooglePlayServicesUtil: Google Play services is missing.
+12-14 21:32:11.934  1873  1873 I WebViewFactory: Loading com.android.webview version 125.0.6422.113 (code 642211307)
+12-14 21:32:11.944  1873  1917 W GooglePlayServicesUtil: Google Play services is missing.
+12-14 21:32:11.951  1873  1917 W GooglePlayServicesUtil: Google Play services is missing.
+12-14 21:32:11.959  1873  1873 I Hard.Rock.musi: The ClassLoaderContext is a special shared library.
+12-14 21:32:11.961  1873  1873 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/x86_64:/system/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-14 21:32:12.000  1873  1873 I cr_WVCFactoryProvider: version=125.0.6422.113 (642211307) minSdkVersion=26 isBundle=false multiprocess=true packageId=2
+12-14 21:32:12.042  1873  1873 I cr_LibraryLoader: Successfully loaded native library
+12-14 21:32:12.044  1873  1873 I cr_CachingUmaRecorder: Flushed 5 samples from 5 histograms, 0 samples were dropped.
+12-14 21:32:12.061  1873  1873 I cr_CombinedPProvider: #registerProvider() provider:WV.G6@a1ce003 isPolicyCacheEnabled:false policyProvidersSize:0
+12-14 21:32:12.063  1873  1873 I cr_PolicyProvider: #setManagerAndSource() 0
+12-14 21:32:12.239  1873  1873 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-14 21:32:12.240  1873  1873 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-14 21:32:12.241  1873  1873 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-14 21:32:12.245  1873  1873 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-14 21:32:12.245  1873  1873 I cr_CombinedPProvider: #flushPolicies()
+12-14 21:32:12.426  1873  1873 I TetheringManager: registerTetheringEventCallback:good.android.xp.radio.Hard.Rock.music
+12-14 21:32:12.947  1873  1920 W Hard.Rock.musi: Long monitor contention with owner main (1873) at void com.google.android.gms.internal.zzih.zzb(android.content.Context, com.google.android.gms.ads.internal.util.client.VersionInfoParcel)(:-1) waiters=1 in void com.google.android.gms.internal.zzih.zze(android.os.Bundle) for 1.002s
+12-14 21:32:12.958  1873  1873 I Ads     : Starting ad request.
+12-14 21:32:12.961  1873  1919 W Hard.Rock.musi: Long monitor contention with owner main (1873) at void com.google.android.gms.internal.zzih.zzb(android.content.Context, com.google.android.gms.ads.internal.util.client.VersionInfoParcel)(:-1) waiters=3 in void com.google.android.gms.internal.zzih.zze(android.os.Bundle) for 1.014s
+12-14 21:32:12.970  1873  1873 I Ads     : Use AdRequest.Builder.addTestDevice("F24AD83C0D412FE06ADA0EC8BAC1D9C4") to get test ads on this device.
+12-14 21:32:12.974  1873  1921 W Hard.Rock.musi: Long monitor contention with owner main (1873) at void com.google.android.gms.internal.zzih.zzb(android.content.Context, com.google.android.gms.ads.internal.util.client.VersionInfoParcel)(:-1) waiters=0 in void com.google.android.gms.internal.zzih.zze(android.os.Bundle) for 1.029s
+12-14 21:32:12.987  1873  1918 W Hard.Rock.musi: Long monitor contention with owner main (1873) at void com.google.android.gms.internal.zzih.zzb(android.content.Context, com.google.android.gms.ads.internal.util.client.VersionInfoParcel)(:-1) waiters=2 in void com.google.android.gms.internal.zzih.zze(android.os.Bundle) for 1.042s
+12-14 21:32:13.725  1873  1887 I Hard.Rock.musi: Background young concurrent copying GC freed 15940(1415KB) AllocSpace objects, 10(456KB) LOS objects, 97% free, 2450KB/98MB, paused 6.317ms total 91.743ms
+12-14 21:32:14.699  1873  1902 I Gralloc4: mapper 4.x is not supported
+12-14 21:32:14.701  1873  1902 W Gralloc3: mapper 3.x is not supported
+12-14 21:32:14.742  1873  1902 I OpenGLRenderer: Davey! duration=1684ms; Flags=1, IntendedVsync=40457064866, Vsync=40523731530, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=40529031233, AnimationStart=40529031961, PerformTraversalsStart=40529032136, DrawStart=40662824155, SyncQueued=40668903969, SyncStart=40669441329, IssueDrawCommandsStart=40669826713, SwapBuffers=42098081077, FrameCompleted=42141828272, DequeueBufferDuration=238693, QueueBufferDuration=1006949, GpuCompleted=377957122122, 
+12-14 21:32:14.935  1873  1934 I Hard.Rock.musi: Waiting for a blocking GC NativeAlloc
+12-14 21:32:14.953  1873  1873 I Hard.Rock.musi: Waiting for a blocking GC NativeAlloc
+12-14 21:32:14.974  1873  1934 I Hard.Rock.musi: WaitForGcToComplete blocked NativeAlloc on ClassLinker for 38.727ms
+12-14 21:32:14.974  1873  1934 I Hard.Rock.musi: Starting a blocking GC NativeAlloc
+12-14 21:32:14.974  1873  1873 I Hard.Rock.musi: WaitForGcToComplete blocked NativeAlloc on ClassLinker for 20.568ms
+12-14 21:32:14.974  1873  1873 I Hard.Rock.musi: Starting a blocking GC NativeAlloc
+12-14 21:32:15.055  1873  1873 I ExoPlayerImpl: Init 1.5.7
+12-14 21:32:15.280  1873  1969 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-14 21:32:23.024  1873  1901 I GMPM    : Tag Manager is not found and thus will not be used
+12-14 21:32:23.939  1873  2024 W Ads     : There was a problem getting an ad response. ErrorCode: 0
+12-14 21:32:23.952  1873  1873 W Ads     : Failed to load ad: 0
+12-14 21:32:23.998  1873  1873 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (1935) crash detected (code -1).
+12-14 21:32:41.972  1873  1873 W GooglePlayServicesUtil: Google Play services is missing.
+12-14 21:32:41.972  1873  1873 W Ads     : Using InterstitialAdManager from the client jar.
+12-14 21:32:41.975  1873  1873 I Ads     : Starting ad request.
+12-14 21:32:41.976  1873  1873 I Ads     : Use AdRequest.Builder.addTestDevice("F24AD83C0D412FE06ADA0EC8BAC1D9C4") to get test ads on this device.
+12-14 21:32:42.049  1873  1934 I Hard.Rock.musi: Waiting for a blocking GC NativeAlloc
+12-14 21:32:42.065  1873  1934 I Hard.Rock.musi: WaitForGcToComplete blocked NativeAlloc on HeapTrim for 15.947ms
+12-14 21:32:42.065  1873  1934 I Hard.Rock.musi: Starting a blocking GC NativeAlloc
+12-14 21:32:52.033  1873  1920 W Ads     : There was a problem getting an ad response. ErrorCode: 0
+12-14 21:32:52.069  1873  1873 W Ads     : Failed to load ad: 0
+12-14 21:32:52.198  1873  1873 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (2111) crash detected (code -1).
+12-14 21:32:55.930  1873  1873 E ViewRootImpl: Calling showInsets(3,false) on window that no longer has views.
+--------- beginning of system
+12-14 21:32:56.193  1873  1873 W ViewRootImpl[MainActivity]: Dropping event due to no window focus: MotionEvent { action=ACTION_MOVE, actionButton=0, id[0]=0, x[0]=0.0, y[0]=-4.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=9, eventTime=83572, downTime=-1, deviceId=-1, source=0x10004, displayId=0 }
+12-14 21:33:05.349  1873  2041 E ExoPlayerImplInternal: Internal track renderer error.
+12-14 21:33:10.854  1873  2223 E LoadTask: Unexpected exception loading stream
+12-14 21:33:10.854  1873  2223 E LoadTask: java.lang.IllegalStateException
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at com.google.android.exoplayer.util.Assertions.checkState(Assertions.java:66)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at com.google.android.exoplayer.upstream.DefaultUriDataSource.open(DefaultUriDataSource.java:118)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at com.google.android.exoplayer.extractor.ExtractorSampleSource$ExtractingLoadable.load(ExtractorSampleSource.java:824)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at com.google.android.exoplayer.upstream.Loader$LoadTask.run(Loader.java:209)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:33:10.854  1873  2223 E LoadTask: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:33:29.811  1873  1873 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-14 21:33:30.462  1873  1873 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10116; state: DISABLED
+12-14 21:33:33.891  1873  2041 E ExoPlayerImplInternal: Internal track renderer error.
+12-14 21:33:51.201  1873  2341 E LoadTask: Unexpected exception loading stream
+12-14 21:33:51.201  1873  2341 E LoadTask: java.lang.IllegalStateException
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at com.google.android.exoplayer.util.Assertions.checkState(Assertions.java:66)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at com.google.android.exoplayer.upstream.DefaultUriDataSource.open(DefaultUriDataSource.java:118)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at com.google.android.exoplayer.extractor.ExtractorSampleSource$ExtractingLoadable.load(ExtractorSampleSource.java:824)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at com.google.android.exoplayer.upstream.Loader$LoadTask.run(Loader.java:209)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:33:51.201  1873  2341 E LoadTask: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:34:14.246  1873  2041 E ExoPlayerImplInternal: Internal track renderer error.
+12-14 21:34:22.520  1873  1873 I Hard.Rock.musi: System.exit called, status: 0
+12-14 21:34:22.520  1873  1873 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.

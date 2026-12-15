@@ -1,0 +1,479 @@
+--------- beginning of main
+12-14 21:32:00.274  1815  1815 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:32:00.275  1815  1815 W com.light.ddp: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:32:00.288  1815  1815 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:32:00.289  1815  1815 I com.light.ddp: The ClassLoaderContext is a special shared library.
+12-14 21:32:00.299  1815  1815 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:00.300  1815  1815 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:00.343  1815  1815 I TetheringManager: registerTetheringEventCallback:com.light.ddp
+12-14 21:32:00.345  1815  1815 D APP_SDK : AppId is setted by code,the value is: 6339fbfd9439c179ef1f1c20b5085803
+12-14 21:32:00.345  1815  1815 D APP_SDK : The AppId in manifest is: 6339fbfd9439c179ef1f1c20b5085803
+12-14 21:32:00.353  1815  1815 W System.err: java.io.IOException: No such file or directory
+12-14 21:32:00.353  1815  1815 W System.err: 	at java.io.UnixFileSystem.createFileExclusively0(Native Method)
+12-14 21:32:00.353  1815  1815 W System.err: 	at java.io.UnixFileSystem.createFileExclusively(UnixFileSystem.java:317)
+12-14 21:32:00.353  1815  1815 W System.err: 	at java.io.File.createNewFile(File.java:1008)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.lightwp.SDKUtils.saveDataToLocal(Unknown Source:93)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.lightwp.AppConnect.j(Unknown Source:33)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.lightwp.AppConnect.<init>(Unknown Source:269)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.lightwp.AppConnect.getInstance(Unknown Source:61)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.lightwp.AppConnect.getInstance(Unknown Source:31)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.lightwp.AppConnect.getInstance(Unknown Source:2)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.light.c.a.g(Unknown Source:4)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.light.c.a.a(Unknown Source:0)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.light.ddp.b.b(Unknown Source:8)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.light.ddp.b.onCreate(Unknown Source:58)
+12-14 21:32:00.353  1815  1815 W System.err: 	at com.light.ddp.DdpMainActivity.onCreate(Unknown Source:0)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.Activity.performCreate(Activity.java:7994)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.Activity.performCreate(Activity.java:7978)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1309)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3404)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3595)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:85)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 21:32:00.353  1815  1815 W System.err: 	at android.os.Looper.loop(Looper.java:223)
+12-14 21:32:00.354  1815  1815 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:32:00.354  1815  1815 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:00.354  1815  1815 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:32:00.354  1815  1815 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:32:00.354  1815  1815 D APP_SDK : AppId is setted by code,the value is: 6339fbfd9439c179ef1f1c20b5085803
+12-14 21:32:00.354  1815  1815 D APP_SDK : The AppId in manifest is: 6339fbfd9439c179ef1f1c20b5085803
+12-14 21:32:00.354  1815  1815 D APP_SDK : App_Pid is setted by code, the value is: mumayi
+12-14 21:32:00.384  1815  1815 D APP_SDK : The net is: ethernet
+12-14 21:32:02.500  1815  1815 I System.out: ISV=V201309183.6.3
+12-14 21:32:02.555  1815  1815 I System.out: kit version:201309242.4.2 
+12-14 21:32:02.558  1815  1815 W System.err: java.lang.reflect.InvocationTargetException
+12-14 21:32:02.559  1815  1815 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:02.559  1815  1815 W System.err: 	at com.elm.a.a(Unknown Source:13)
+12-14 21:32:02.559  1815  1815 W System.err: 	at com.elm.LMA.initSDK(Unknown Source:29)
+12-14 21:32:02.559  1815  1815 W System.err: 	at com.elm.LMA.initSDK(Unknown Source:2)
+12-14 21:32:02.559  1815  1815 W System.err: 	at com.light.c.a.o(Unknown Source:5)
+12-14 21:32:02.560  1815  1815 W System.err: 	at com.light.c.a.a(Unknown Source:24)
+12-14 21:32:02.560  1815  1815 W System.err: 	at com.light.ddp.b.b(Unknown Source:8)
+12-14 21:32:02.560  1815  1815 W System.err: 	at com.light.ddp.b.onCreate(Unknown Source:58)
+12-14 21:32:02.560  1815  1815 W System.err: 	at com.light.ddp.DdpMainActivity.onCreate(Unknown Source:0)
+12-14 21:32:02.560  1815  1815 W System.err: 	at android.app.Activity.performCreate(Activity.java:7994)
+12-14 21:32:02.560  1815  1815 W System.err: 	at android.app.Activity.performCreate(Activity.java:7978)
+12-14 21:32:02.560  1815  1815 W System.err: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1309)
+12-14 21:32:02.560  1815  1815 W System.err: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3404)
+12-14 21:32:02.560  1815  1815 W System.err: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3595)
+12-14 21:32:02.561  1815  1815 W System.err: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:85)
+12-14 21:32:02.561  1815  1815 W System.err: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+12-14 21:32:02.561  1815  1815 W System.err: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-14 21:32:02.561  1815  1815 W System.err: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
+12-14 21:32:02.561  1815  1815 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 21:32:02.561  1815  1815 W System.err: 	at android.os.Looper.loop(Looper.java:223)
+12-14 21:32:02.561  1815  1815 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:32:02.562  1815  1815 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:02.562  1815  1815 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:32:02.562  1815  1815 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:32:02.562  1815  1815 W System.err: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.net.NetworkInfo$State android.net.NetworkInfo.getState()' on a null object reference
+12-14 21:32:02.562  1815  1815 W System.err: 	at com.zdt.exitpop.d.n.a(Unknown Source:14)
+12-14 21:32:02.562  1815  1815 W System.err: 	at com.zdt.shell.ShellActivity.initSDK(Unknown Source:28)
+12-14 21:32:02.562  1815  1815 W System.err: 	... 24 more
+12-14 21:32:02.563  1815  1815 I System.out: kit version:201309242.4.2 
+12-14 21:32:02.564  1815  1815 I System.out: kit version:201309242.4.2 
+12-14 21:32:02.569  1815  1815 W System.err: java.lang.reflect.InvocationTargetException
+12-14 21:32:02.569  1815  1815 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:02.569  1815  1815 W System.err: 	at com.elm.a.a(Unknown Source:13)
+12-14 21:32:02.570  1815  1815 W System.err: 	at com.elm.a.a(Unknown Source:10)
+12-14 21:32:02.570  1815  1815 W System.err: 	at com.elm.LMA.initAD2(Unknown Source:9)
+12-14 21:32:02.570  1815  1815 W System.err: 	at com.light.c.a.o(Unknown Source:8)
+12-14 21:32:02.570  1815  1815 W System.err: 	at com.light.c.a.a(Unknown Source:24)
+12-14 21:32:02.570  1815  1815 W System.err: 	at com.light.ddp.b.b(Unknown Source:8)
+12-14 21:32:02.570  1815  1815 W System.err: 	at com.light.ddp.b.onCreate(Unknown Source:58)
+12-14 21:32:02.571  1815  1815 W System.err: 	at com.light.ddp.DdpMainActivity.onCreate(Unknown Source:0)
+12-14 21:32:02.571  1815  1815 W System.err: 	at android.app.Activity.performCreate(Activity.java:7994)
+12-14 21:32:02.571  1815  1815 W System.err: 	at android.app.Activity.performCreate(Activity.java:7978)
+12-14 21:32:02.571  1815  1815 W System.err: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1309)
+12-14 21:32:02.571  1815  1815 W System.err: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3404)
+12-14 21:32:02.571  1815  1815 W System.err: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3595)
+12-14 21:32:02.571  1815  1815 W System.err: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:85)
+12-14 21:32:02.572  1815  1815 W System.err: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+12-14 21:32:02.572  1815  1815 W System.err: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-14 21:32:02.572  1815  1815 W System.err: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
+12-14 21:32:02.572  1815  1815 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 21:32:02.573  1815  1815 W System.err: 	at android.os.Looper.loop(Looper.java:223)
+12-14 21:32:02.573  1815  1815 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:32:02.573  1815  1815 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:02.573  1815  1815 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:32:02.573  1815  1815 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:32:02.574  1815  1815 W System.err: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.net.NetworkInfo$State android.net.NetworkInfo.getState()' on a null object reference
+12-14 21:32:02.574  1815  1815 W System.err: 	at com.zdt.exitpop.d.n.a(Unknown Source:14)
+12-14 21:32:02.574  1815  1815 W System.err: 	at com.zdt.exitpop.l.j(Unknown Source:3)
+12-14 21:32:02.575  1815  1815 W System.err: 	at com.zdt.shell.ShellActivity.initAd2(Unknown Source:46)
+12-14 21:32:02.575  1815  1815 W System.err: 	... 24 more
+12-14 21:32:02.801  1815  1815 D bm__log : receiver registered success
+12-14 21:32:02.856  1815  1954 D k_log   : k start req list
+12-14 21:32:02.909  1815  1955 D k_log   : k cooId --- b65225fcd56f468baaeb8492848d51e7
+12-14 21:32:02.909  1815  1955 D k_log   : k channelId --- null
+12-14 21:32:02.909  1815  1955 I System.out: url:http://kuzai.cooguo.com/cooguogw/list2.action?requestId=4&g=1
+12-14 21:32:02.910  1815  1954 D k_log   : k cooId --- b65225fcd56f468baaeb8492848d51e7
+12-14 21:32:02.910  1815  1954 D k_log   : k channelId --- null
+12-14 21:32:02.914  1815  1954 I System.out: url:http://kuzai.cooguo.com/cooguogw/list2.action?requestId=7&g=1
+12-14 21:32:03.045  1815  1815 I WebViewFactory: Loading com.android.webview version 125.0.6422.113 (code 642211307)
+12-14 21:32:03.051  1815  1815 I com.light.ddp: The ClassLoaderContext is a special shared library.
+12-14 21:32:03.053  1815  1815 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/x86_64:/system/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-14 21:32:03.074  1815  1815 I cr_WVCFactoryProvider: version=125.0.6422.113 (642211307) minSdkVersion=26 isBundle=false multiprocess=true packageId=2
+12-14 21:32:03.103  1815  1815 I cr_LibraryLoader: Successfully loaded native library
+12-14 21:32:03.105  1815  1815 I cr_CachingUmaRecorder: Flushed 5 samples from 5 histograms, 0 samples were dropped.
+12-14 21:32:03.114  1815  1815 I cr_CombinedPProvider: #registerProvider() provider:WV.G6@7b8c4e7 isPolicyCacheEnabled:false policyProvidersSize:0
+12-14 21:32:03.115  1815  1815 I cr_PolicyProvider: #setManagerAndSource() 0
+12-14 21:32:03.132  1815  1815 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-14 21:32:03.133  1815  1815 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-14 21:32:03.133  1815  1815 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-14 21:32:03.133  1815  1815 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-14 21:32:03.133  1815  1815 I cr_CombinedPProvider: #flushPolicies()
+12-14 21:32:03.417  1815  2037 W WebView : java.lang.Throwable: A WebView method was called on thread 'Thread-8'. All WebView methods must be called on the same thread. (Expected Looper Looper (main, tid 2) {400e6ef} called on null, FYI main Looper is Looper (main, tid 2) {400e6ef})
+12-14 21:32:03.417  1815  2037 W WebView : 	at android.webkit.WebView.checkThread(WebView.java:2592)
+12-14 21:32:03.417  1815  2037 W WebView : 	at android.webkit.WebView.loadUrl(WebView.java:732)
+12-14 21:32:03.417  1815  2037 W WebView : 	at com.lightwp.a.run(Unknown Source:47)
+12-14 21:32:03.466  1815  1998 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+12-14 21:32:03.468  1815  1998 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-14 21:32:03.496  1815  1969 I com.light.ddp: Waiting for a blocking GC NativeAlloc
+12-14 21:32:03.518  1815  1815 I System.out: CV=C201307251.6.1
+12-14 21:32:03.530  1815  1815 I com.light.ddp: Waiting for a blocking GC ClassLinker
+12-14 21:32:03.574  1815  1969 I com.light.ddp: WaitForGcToComplete blocked NativeAlloc on ClassLinker for 77.731ms
+12-14 21:32:03.575  1815  1969 I com.light.ddp: Starting a blocking GC NativeAlloc
+12-14 21:32:03.575  1815  1815 I com.light.ddp: WaitForGcToComplete blocked ClassLinker on ClassLinker for 45.349ms
+12-14 21:32:03.702  1815  2052 D tag     : 数据库长度--0
+12-14 21:32:03.702  1815  2052 D tag     : 数据库列名称--_id
+12-14 21:32:03.703  1815  2052 D tag     : 数据库列数--5
+12-14 21:32:03.706  1815  2052 D tag     : 数据库名称是第几列--0
+12-14 21:32:03.706  1815  2052 D tag     : 数据库位置---|-1
+12-14 21:32:03.707  1815  2052 D tag     : 数据库里有记录》》0
+12-14 21:32:03.750  1815  2004 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-14 21:32:04.080  1815  1841 I Gralloc4: mapper 4.x is not supported
+12-14 21:32:04.081  1815  1841 W Gralloc3: mapper 3.x is not supported
+12-14 21:32:04.277  1815  1815 D bm__log : cooId:b65225fcd56f468baaeb8492848d51e7
+12-14 21:32:04.277  1815  1815 D bm__log : channelId:mumayi
+12-14 21:32:10.436  1815  1857 W System.err: java.net.UnknownHostException: Unable to resolve host "app.wapx.cn": No address associated with hostname
+12-14 21:32:10.443  1815  1857 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:156)
+12-14 21:32:10.452  1815  1857 W System.err: 	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:103)
+12-14 21:32:10.454  1815  1857 W System.err: 	at java.net.InetAddress.getAllByName(InetAddress.java:1152)
+12-14 21:32:10.455  1815  1857 W System.err: 	at org.apache.http.impl.conn.DefaultClientConnectionOperator.openConnection(DefaultClientConnectionOperator.java:142)
+12-14 21:32:10.456  1815  1857 W System.err: 	at org.apache.http.impl.conn.AbstractPoolEntry.open(AbstractPoolEntry.java:170)
+12-14 21:32:10.457  1815  1857 W System.err: 	at org.apache.http.impl.conn.AbstractPooledConnAdapter.open(AbstractPooledConnAdapter.java:124)
+12-14 21:32:10.460  1815  1857 W System.err: 	at org.apache.http.impl.client.DefaultRequestDirector.execute(DefaultRequestDirector.java:366)
+12-14 21:32:10.462  1815  1857 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:560)
+12-14 21:32:10.463  1815  1857 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:492)
+12-14 21:32:10.464  1815  1857 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:470)
+12-14 21:32:10.465  1815  1857 W System.err: 	at com.lightwp.bc.a(Unknown Source:99)
+12-14 21:32:10.466  1815  1857 W System.err: 	at com.lightwp.bc.b(Unknown Source:14)
+12-14 21:32:10.471  1815  1857 W System.err: 	at com.lightwp.bc.a(Unknown Source:8)
+12-14 21:32:10.472  1815  1857 W System.err: 	at com.lightwp.ai.a(Unknown Source:91)
+12-14 21:32:10.475  1815  1857 W System.err: 	at com.lightwp.bm.a(Unknown Source:75)
+12-14 21:32:10.475  1815  1857 W System.err: 	at com.lightwp.bm.doInBackground(Unknown Source:2)
+12-14 21:32:10.475  1815  1857 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:10.475  1815  1857 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:10.475  1815  1857 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:10.475  1815  1857 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:10.475  1815  1857 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:10.475  1815  1857 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:32:10.478  1815  1857 W System.err: Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+12-14 21:32:10.479  1815  1857 W System.err: 	at libcore.io.Linux.android_getaddrinfo(Native Method)
+12-14 21:32:10.479  1815  1857 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:10.479  1815  1857 W System.err: 	at libcore.io.BlockGuardOs.android_getaddrinfo(BlockGuardOs.java:202)
+12-14 21:32:10.479  1815  1857 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:10.480  1815  1857 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:135)
+12-14 21:32:10.480  1815  1857 W System.err: 	... 21 more
+12-14 21:32:10.480  1815  1857 W System.err: java.lang.NullPointerException: Attempt to read from null array
+12-14 21:32:10.480  1815  1857 W System.err: 	at com.lightwp.ai.a(Unknown Source:96)
+12-14 21:32:10.480  1815  1857 W System.err: 	at com.lightwp.bm.a(Unknown Source:75)
+12-14 21:32:10.480  1815  1857 W System.err: 	at com.lightwp.bm.doInBackground(Unknown Source:2)
+12-14 21:32:10.480  1815  1857 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:10.480  1815  1857 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:10.481  1815  1857 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:10.481  1815  1857 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:10.481  1815  1857 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:10.481  1815  1857 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:32:13.198  1815  1815 D media__log: receiver registered success
+12-14 21:32:13.568  1815  1815 I System.out: kit version:201309242.4.2 
+12-14 21:32:13.569  1815  1815 W System.err: java.lang.reflect.InvocationTargetException
+12-14 21:32:13.570  1815  1815 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:13.570  1815  1815 W System.err: 	at com.elm.a.a(Unknown Source:13)
+12-14 21:32:13.570  1815  1815 W System.err: 	at com.elm.a.a(Unknown Source:10)
+12-14 21:32:13.571  1815  1815 W System.err: 	at com.elm.LMA.showAD2(Unknown Source:9)
+12-14 21:32:13.571  1815  1815 W System.err: 	at com.light.c.a.b(Unknown Source:38)
+12-14 21:32:13.571  1815  1815 W System.err: 	at com.light.ddp.DdpMainActivity.d(Unknown Source:0)
+12-14 21:32:13.572  1815  1815 W System.err: 	at com.light.ddp.k.onTouchEvent(Unknown Source:167)
+12-14 21:32:13.572  1815  1815 W System.err: 	at android.view.View.dispatchTouchEvent(View.java:14309)
+12-14 21:32:13.572  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3118)
+12-14 21:32:13.572  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2742)
+12-14 21:32:13.572  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3118)
+12-14 21:32:13.572  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2742)
+12-14 21:32:13.573  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3118)
+12-14 21:32:13.573  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2742)
+12-14 21:32:13.573  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3118)
+12-14 21:32:13.575  1815  1815 W System.err: 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2742)
+12-14 21:32:13.575  1815  1815 W System.err: 	at com.android.internal.policy.DecorView.superDispatchTouchEvent(DecorView.java:488)
+12-14 21:32:13.575  1815  1815 W System.err: 	at com.android.internal.policy.PhoneWindow.superDispatchTouchEvent(PhoneWindow.java:1873)
+12-14 21:32:13.575  1815  1815 W System.err: 	at android.app.Activity.dispatchTouchEvent(Activity.java:4125)
+12-14 21:32:13.576  1815  1815 W System.err: 	at com.android.internal.policy.DecorView.dispatchTouchEvent(DecorView.java:446)
+12-14 21:32:13.576  1815  1815 W System.err: 	at android.view.View.dispatchPointerEvent(View.java:14568)
+12-14 21:32:13.577  1815  1815 W System.err: 	at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:6022)
+12-14 21:32:13.577  1815  1815 W System.err: 	at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:5825)
+12-14 21:32:13.577  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:5316)
+12-14 21:32:13.578  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:5373)
+12-14 21:32:13.578  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:5339)
+12-14 21:32:13.578  1815  1815 W System.err: 	at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:5491)
+12-14 21:32:13.578  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:5347)
+12-14 21:32:13.581  1815  1815 W System.err: 	at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:5548)
+12-14 21:32:13.581  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:5320)
+12-14 21:32:13.582  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:5373)
+12-14 21:32:13.582  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:5339)
+12-14 21:32:13.582  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:5347)
+12-14 21:32:13.582  1815  1815 W System.err: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:5320)
+12-14 21:32:13.582  1815  1815 W System.err: 	at android.view.ViewRootImpl.deliverInputEvent(ViewRootImpl.java:8086)
+12-14 21:32:13.583  1815  1815 W System.err: 	at android.view.ViewRootImpl.doProcessInputEvents(ViewRootImpl.java:8037)
+12-14 21:32:13.584  1815  1815 W System.err: 	at android.view.ViewRootImpl.enqueueInputEvent(ViewRootImpl.java:7998)
+12-14 21:32:13.585  1815  1815 W System.err: 	at android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent(ViewRootImpl.java:8203)
+12-14 21:32:13.586  1815  1815 W System.err: 	at android.view.InputEventReceiver.dispatchInputEvent(InputEventReceiver.java:220)
+12-14 21:32:13.586  1815  1815 W System.err: 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-14 21:32:13.586  1815  1815 W System.err: 	at android.os.MessageQueue.next(MessageQueue.java:335)
+12-14 21:32:13.587  1815  1815 W System.err: 	at android.os.Looper.loop(Looper.java:183)
+12-14 21:32:13.588  1815  1815 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:32:13.590  1815  1815 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:13.591  1815  1815 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:32:13.591  1815  1815 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:32:13.595  1815  1815 W System.err: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'android.net.NetworkInfo$State android.net.NetworkInfo.getState()' on a null object reference
+12-14 21:32:13.595  1815  1815 W System.err: 	at com.zdt.exitpop.d.n.a(Unknown Source:14)
+12-14 21:32:13.595  1815  1815 W System.err: 	at com.zdt.exitpop.l.k(Unknown Source:26)
+12-14 21:32:13.596  1815  1815 W System.err: 	at com.zdt.exitpop.l.a(Unknown Source:0)
+12-14 21:32:13.596  1815  1815 W System.err: 	at com.zdt.shell.ShellActivity.startAd2(Unknown Source:5)
+12-14 21:32:13.597  1815  1815 W System.err: 	... 46 more
+12-14 21:32:13.630  1815  2043 W System.err: java.net.UnknownHostException: Unable to resolve host "ad.92mh.com": No address associated with hostname
+12-14 21:32:13.630  1815  2043 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:156)
+12-14 21:32:13.641  1815  2043 W System.err: 	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:103)
+12-14 21:32:13.647  1815  2043 W System.err: 	at java.net.InetAddress.getAllByName(InetAddress.java:1152)
+12-14 21:32:13.652  1815  2043 W System.err: 	at org.apache.http.impl.conn.DefaultClientConnectionOperator.openConnection(DefaultClientConnectionOperator.java:142)
+12-14 21:32:13.655  1815  2043 W System.err: 	at org.apache.http.impl.conn.AbstractPoolEntry.open(AbstractPoolEntry.java:170)
+12-14 21:32:13.658  1815  2043 W System.err: 	at org.apache.http.impl.conn.AbstractPooledConnAdapter.open(AbstractPooledConnAdapter.java:124)
+12-14 21:32:13.660  1815  2043 W System.err: 	at org.apache.http.impl.client.DefaultRequestDirector.execute(DefaultRequestDirector.java:366)
+12-14 21:32:13.663  1815  2043 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:560)
+12-14 21:32:13.663  1815  2043 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:492)
+12-14 21:32:13.672  1815  2043 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:470)
+12-14 21:32:13.673  1815  2043 W System.err: 	at com.cosb.k.c.a(Unknown Source:37)
+12-14 21:32:13.680  1815  2043 W System.err: 	at com.cosb.k.c.a(Unknown Source:93)
+12-14 21:32:13.683  1815  2043 W System.err: 	at com.cosb.k.j.run(Unknown Source:38)
+12-14 21:32:13.685  1815  2043 W System.err: Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+12-14 21:32:13.688  1815  2043 W System.err: 	at libcore.io.Linux.android_getaddrinfo(Native Method)
+12-14 21:32:13.698  1815  2043 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:13.707  1815  2043 W System.err: 	at libcore.io.BlockGuardOs.android_getaddrinfo(BlockGuardOs.java:202)
+12-14 21:32:13.710  1815  2043 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:13.712  1815  2043 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:135)
+12-14 21:32:13.717  1815  2043 W System.err: 	... 12 more
+12-14 21:32:14.381  1815  2067 D bm__log : tag 3 
+12-14 21:32:14.437  1815  2037 W WebView : java.lang.Throwable: A WebView method was called on thread 'Thread-8'. All WebView methods must be called on the same thread. (Expected Looper Looper (main, tid 2) {400e6ef} called on null, FYI main Looper is Looper (main, tid 2) {400e6ef})
+12-14 21:32:14.437  1815  2037 W WebView : 	at android.webkit.WebView.checkThread(WebView.java:2592)
+12-14 21:32:14.437  1815  2037 W WebView : 	at android.webkit.WebView.loadUrl(WebView.java:732)
+12-14 21:32:14.437  1815  2037 W WebView : 	at com.lightwp.a.run(Unknown Source:112)
+12-14 21:32:18.231  1815  1815 I System.out: onReceive
+12-14 21:32:18.250  1815  1815 D media__log: cooId:b65225fcd56f468baaeb8492848d51e7
+12-14 21:32:18.251  1815  1815 D media__log: channelId:mumayi
+12-14 21:32:19.975  1815  1815 D v_cp    : s r ! 
+12-14 21:32:20.047  1815  2159 D v_cp    : vid -->5143dc54a08e45428fa5a614e7601ec9
+12-14 21:32:20.047  1815  2159 D v_cp    : chlId -->null
+12-14 21:32:20.445  1815  2037 W WebView : java.lang.Throwable: A WebView method was called on thread 'Thread-8'. All WebView methods must be called on the same thread. (Expected Looper Looper (main, tid 2) {400e6ef} called on null, FYI main Looper is Looper (main, tid 2) {400e6ef})
+12-14 21:32:20.445  1815  2037 W WebView : 	at android.webkit.WebView.checkThread(WebView.java:2592)
+12-14 21:32:20.445  1815  2037 W WebView : 	at android.webkit.WebView.loadDataWithBaseURL(WebView.java:859)
+12-14 21:32:20.445  1815  2037 W WebView : 	at com.lightwp.a.run(Unknown Source:210)
+12-14 21:32:20.445  1815  2037 W WebView : java.lang.Throwable: A WebView method was called on thread 'Thread-8'. All WebView methods must be called on the same thread. (Expected Looper Looper (main, tid 2) {400e6ef} called on null, FYI main Looper is Looper (main, tid 2) {400e6ef})
+12-14 21:32:20.445  1815  2037 W WebView : 	at android.webkit.WebView.checkThread(WebView.java:2592)
+12-14 21:32:20.445  1815  2037 W WebView : 	at android.webkit.WebView.loadDataWithBaseURL(WebView.java:859)
+12-14 21:32:20.445  1815  2037 W WebView : 	at com.lightwp.a.run(Unknown Source:167)
+12-14 21:32:20.532  1815  2095 W System.err: java.net.UnknownHostException: Unable to resolve host "ads.waps.cn": No address associated with hostname
+12-14 21:32:20.532  1815  2095 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:156)
+12-14 21:32:20.533  1815  2095 W System.err: 	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:103)
+12-14 21:32:20.534  1815  2095 W System.err: 	at java.net.InetAddress.getAllByName(InetAddress.java:1152)
+12-14 21:32:20.534  1815  2095 W System.err: 	at org.apache.http.impl.conn.DefaultClientConnectionOperator.openConnection(DefaultClientConnectionOperator.java:142)
+12-14 21:32:20.534  1815  2095 W System.err: 	at org.apache.http.impl.conn.AbstractPoolEntry.open(AbstractPoolEntry.java:170)
+12-14 21:32:20.535  1815  2095 W System.err: 	at org.apache.http.impl.conn.AbstractPooledConnAdapter.open(AbstractPooledConnAdapter.java:124)
+12-14 21:32:20.536  1815  2095 W System.err: 	at org.apache.http.impl.client.DefaultRequestDirector.execute(DefaultRequestDirector.java:366)
+12-14 21:32:20.543  1815  2095 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:560)
+12-14 21:32:20.550  1815  2095 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:492)
+12-14 21:32:20.552  1815  2095 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:470)
+12-14 21:32:20.553  1815  2095 W System.err: 	at com.lightwp.bc.a(Unknown Source:99)
+12-14 21:32:20.554  1815  2095 W System.err: 	at com.lightwp.bc.b(Unknown Source:14)
+12-14 21:32:20.555  1815  2095 W System.err: 	at com.lightwp.bc.a(Unknown Source:8)
+12-14 21:32:20.555  1815  2095 W System.err: 	at com.lightwp.ai.a(Unknown Source:91)
+12-14 21:32:20.556  1815  2095 W System.err: 	at com.lightwp.bh.a(Unknown Source:477)
+12-14 21:32:20.558  1815  2095 W System.err: 	at com.lightwp.bh.doInBackground(Unknown Source:2)
+12-14 21:32:20.559  1815  2095 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:20.561  1815  2095 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:20.562  1815  2095 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:20.564  1815  2095 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:20.564  1815  2095 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:20.564  1815  2095 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:32:20.565  1815  2095 W System.err: Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+12-14 21:32:20.566  1815  2095 W System.err: 	at libcore.io.Linux.android_getaddrinfo(Native Method)
+12-14 21:32:20.569  1815  2095 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:20.571  1815  2095 W System.err: 	at libcore.io.BlockGuardOs.android_getaddrinfo(BlockGuardOs.java:202)
+12-14 21:32:20.573  1815  2095 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:20.575  1815  2095 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:135)
+12-14 21:32:20.580  1815  2095 W System.err: 	... 21 more
+12-14 21:32:20.581  1815  2095 W System.err: java.lang.NullPointerException: Attempt to read from null array
+12-14 21:32:20.586  1815  2095 W System.err: 	at com.lightwp.ai.a(Unknown Source:96)
+12-14 21:32:20.587  1815  2095 W System.err: 	at com.lightwp.bh.a(Unknown Source:477)
+12-14 21:32:20.587  1815  2095 W System.err: 	at com.lightwp.bh.doInBackground(Unknown Source:2)
+12-14 21:32:20.588  1815  2095 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:20.590  1815  2095 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:20.591  1815  2095 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:20.592  1815  2095 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:20.592  1815  2095 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:20.593  1815  2095 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+--------- beginning of system
+12-14 21:32:20.763  1815  1815 E ActivityThread: Activity com.light.ddp.DdpMainActivity has leaked IntentReceiver com.lightwp.ae@53668f3 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-14 21:32:20.763  1815  1815 E ActivityThread: android.app.IntentReceiverLeaked: Activity com.light.ddp.DdpMainActivity has leaked IntentReceiver com.lightwp.ae@53668f3 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1618)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1398)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1614)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1580)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1568)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:668)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.lightwp.AppConnect.a(Unknown Source:17)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.lightwp.AppConnect.<init>(Unknown Source:314)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.lightwp.AppConnect.getInstance(Unknown Source:61)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.lightwp.AppConnect.getInstance(Unknown Source:31)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.lightwp.AppConnect.getInstance(Unknown Source:2)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.light.c.a.g(Unknown Source:4)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.light.c.a.a(Unknown Source:0)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.light.ddp.b.b(Unknown Source:8)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.light.ddp.b.onCreate(Unknown Source:58)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.light.ddp.DdpMainActivity.onCreate(Unknown Source:0)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.Activity.performCreate(Activity.java:7994)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.Activity.performCreate(Activity.java:7978)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1309)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3404)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3595)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:85)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.os.Looper.loop(Looper.java:223)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:32:20.763  1815  1815 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:32:20.766  1815  1815 E ActivityThread: Activity com.light.ddp.DdpMainActivity has leaked IntentReceiver cn.android.vip.feng.devutils.DevInstallGetter@cfe33d2 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-14 21:32:20.766  1815  1815 E ActivityThread: android.app.IntentReceiverLeaked: Activity com.light.ddp.DdpMainActivity has leaked IntentReceiver cn.android.vip.feng.devutils.DevInstallGetter@cfe33d2 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:1618)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1398)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1614)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1580)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1568)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:668)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at cn.android.vip.feng.devmain.DevInstance.initialize(Unknown Source:103)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at com.light.ddp.b.c(Unknown Source:13)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at com.light.ddp.b.a(Unknown Source:16)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at com.light.ddp.DdpMainActivity.onCreate(Unknown Source:17)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.Activity.performCreate(Activity.java:7994)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.Activity.performCreate(Activity.java:7978)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1309)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3404)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3595)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:85)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.os.Looper.loop(Looper.java:223)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:32:20.766  1815  1815 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:32:22.943  1815  1954 I System.out: url:http://kuzai.cooguo.com/cooguogw/list2.action?appCount=0&requestId=2&g=1
+12-14 21:32:28.325  1815  2120 D media__log: tag 1 
+12-14 21:32:30.633  1815  2164 W System.err: java.net.UnknownHostException: Unable to resolve host "eggserver.mobile7.cn": No address associated with hostname
+12-14 21:32:30.633  1815  2164 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:156)
+12-14 21:32:30.633  1815  2164 W System.err: 	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:103)
+12-14 21:32:30.634  1815  2164 W System.err: 	at java.net.InetAddress.getAllByName(InetAddress.java:1152)
+12-14 21:32:30.634  1815  2164 W System.err: 	at org.apache.http.impl.conn.DefaultClientConnectionOperator.openConnection(DefaultClientConnectionOperator.java:142)
+12-14 21:32:30.634  1815  2164 W System.err: 	at org.apache.http.impl.conn.AbstractPoolEntry.open(AbstractPoolEntry.java:170)
+12-14 21:32:30.635  1815  2164 W System.err: 	at org.apache.http.impl.conn.AbstractPooledConnAdapter.open(AbstractPooledConnAdapter.java:124)
+12-14 21:32:30.635  1815  2164 W System.err: 	at org.apache.http.impl.client.DefaultRequestDirector.execute(DefaultRequestDirector.java:366)
+12-14 21:32:30.635  1815  2164 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:560)
+12-14 21:32:30.636  1815  2164 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:492)
+12-14 21:32:30.636  1815  2164 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:470)
+12-14 21:32:30.636  1815  2164 W System.err: 	at cn.android.vip.feng.devutils.m.a(Unknown Source:87)
+12-14 21:32:30.636  1815  2164 W System.err: 	at cn.android.vip.feng.c.a.a(Unknown Source:72)
+12-14 21:32:30.637  1815  2164 W System.err: 	at cn.android.vip.feng.c.a.doInBackground(Unknown Source:2)
+12-14 21:32:30.637  1815  2164 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:30.637  1815  2164 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:30.638  1815  2164 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:30.638  1815  2164 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:30.638  1815  2164 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:30.639  1815  2164 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:32:30.639  1815  2164 W System.err: Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+12-14 21:32:30.640  1815  2164 W System.err: 	at libcore.io.Linux.android_getaddrinfo(Native Method)
+12-14 21:32:30.640  1815  2164 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:30.641  1815  2164 W System.err: 	at libcore.io.BlockGuardOs.android_getaddrinfo(BlockGuardOs.java:202)
+12-14 21:32:30.642  1815  2164 W System.err: 	at libcore.io.ForwardingOs.android_getaddrinfo(ForwardingOs.java:73)
+12-14 21:32:30.642  1815  2164 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:135)
+12-14 21:32:30.643  1815  2164 W System.err: 	... 18 more
+12-14 21:32:30.646  1815  2190 W System.err: java.net.UnknownHostException: Unable to resolve host "eggserver.mobile7.cn": No address associated with hostname
+12-14 21:32:30.646  1815  2190 W System.err: 	at java.net.Inet6AddressImpl.lookupHostByName(Inet6AddressImpl.java:124)
+12-14 21:32:30.647  1815  2190 W System.err: 	at java.net.Inet6AddressImpl.lookupAllHostAddr(Inet6AddressImpl.java:103)
+12-14 21:32:30.647  1815  2190 W System.err: 	at java.net.InetAddress.getAllByName(InetAddress.java:1152)
+12-14 21:32:30.648  1815  2190 W System.err: 	at org.apache.http.impl.conn.DefaultClientConnectionOperator.openConnection(DefaultClientConnectionOperator.java:142)
+12-14 21:32:30.648  1815  2190 W System.err: 	at org.apache.http.impl.conn.AbstractPoolEntry.open(AbstractPoolEntry.java:170)
+12-14 21:32:30.648  1815  2190 W System.err: 	at org.apache.http.impl.conn.AbstractPooledConnAdapter.open(AbstractPooledConnAdapter.java:124)
+12-14 21:32:30.649  1815  2190 W System.err: 	at org.apache.http.impl.client.DefaultRequestDirector.execute(DefaultRequestDirector.java:366)
+12-14 21:32:30.649  1815  2190 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:560)
+12-14 21:32:30.649  1815  2190 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:492)
+12-14 21:32:30.650  1815  2190 W System.err: 	at org.apache.http.impl.client.AbstractHttpClient.execute(AbstractHttpClient.java:470)
+12-14 21:32:30.650  1815  2190 W System.err: 	at cn.android.vip.feng.devutils.m.a(Unknown Source:87)
+12-14 21:32:30.651  1815  2190 W System.err: 	at cn.android.vip.feng.f.a.a(Unknown Source:51)
+12-14 21:32:30.651  1815  2190 W System.err: 	at cn.android.vip.feng.f.a.doInBackground(Unknown Source:2)
+12-14 21:32:30.651  1815  2190 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:30.652  1815  2190 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:30.652  1815  2190 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:30.652  1815  2190 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:30.653  1815  2190 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:30.653  1815  2190 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:32:30.657  1815  2164 W System.err: java.io.IOException: No such file or directory
+12-14 21:32:30.657  1815  2164 W System.err: 	at java.io.UnixFileSystem.createFileExclusively0(Native Method)
+12-14 21:32:30.657  1815  2164 W System.err: 	at java.io.UnixFileSystem.createFileExclusively(UnixFileSystem.java:317)
+12-14 21:32:30.657  1815  2164 W System.err: 	at java.io.File.createNewFile(File.java:1008)
+12-14 21:32:30.658  1815  2164 W System.err: 	at com.lightwp.AppConnect.p(Unknown Source:107)
+12-14 21:32:30.658  1815  2164 W System.err: 	at com.lightwp.AppConnect.e(Unknown Source:0)
+12-14 21:32:30.658  1815  2164 W System.err: 	at com.lightwp.bi.a(Unknown Source:3)
+12-14 21:32:30.659  1815  2164 W System.err: 	at com.lightwp.bi.doInBackground(Unknown Source:2)
+12-14 21:32:30.659  1815  2164 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:30.659  1815  2164 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:30.660  1815  2164 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:30.660  1815  2164 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:30.660  1815  2164 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:30.660  1815  2164 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:32:30.677  1815  2164 W System.err: java.io.IOException: No such file or directory
+12-14 21:32:30.677  1815  2164 W System.err: 	at java.io.UnixFileSystem.createFileExclusively0(Native Method)
+12-14 21:32:30.678  1815  2164 W System.err: 	at java.io.UnixFileSystem.createFileExclusively(UnixFileSystem.java:317)
+12-14 21:32:30.678  1815  2164 W System.err: 	at java.io.File.createNewFile(File.java:1008)
+12-14 21:32:30.678  1815  2164 W System.err: 	at com.lightwp.SDKUtils.saveDataToLocal(Unknown Source:93)
+12-14 21:32:30.679  1815  2164 W System.err: 	at com.lightwp.AppConnect.d(Unknown Source:169)
+12-14 21:32:30.679  1815  2164 W System.err: 	at com.lightwp.bi.a(Unknown Source:8)
+12-14 21:32:30.679  1815  2164 W System.err: 	at com.lightwp.bi.doInBackground(Unknown Source:2)
+12-14 21:32:30.680  1815  2164 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-14 21:32:30.680  1815  2164 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:32:30.680  1815  2164 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:305)
+12-14 21:32:30.681  1815  2164 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:32:30.682  1815  2164 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:32:30.684  1815  2164 W System.err: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:32:48.333  1815  1815 D media__log: cooId:b65225fcd56f468baaeb8492848d51e7
+12-14 21:32:48.333  1815  1815 D media__log: channelId:mumayi
+12-14 21:32:58.352  1815  2246 D media__log: tag 1 
+12-14 21:33:18.358  1815  1815 D media__log: cooId:b65225fcd56f468baaeb8492848d51e7
+12-14 21:33:18.359  1815  1815 D media__log: channelId:mumayi
+12-14 21:33:28.383  1815  2345 D media__log: tag 1 
+12-14 21:33:48.391  1815  1815 D media__log: cooId:b65225fcd56f468baaeb8492848d51e7
+12-14 21:33:48.391  1815  1815 D media__log: channelId:mumayi
+12-14 21:33:58.408  1815  2424 D media__log: tag 1 
+12-14 21:34:18.423  1815  1815 D media__log: cooId:b65225fcd56f468baaeb8492848d51e7
+12-14 21:34:18.423  1815  1815 D media__log: channelId:mumayi
+12-14 21:34:28.442  1815  2502 D media__log: tag 1 
+12-14 21:34:48.452  1815  1815 D media__log: cooId:b65225fcd56f468baaeb8492848d51e7
+12-14 21:34:48.452  1815  1815 D media__log: channelId:mumayi
+12-14 21:34:58.472  1815  2576 D media__log: tag 1 

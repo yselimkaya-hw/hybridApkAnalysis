@@ -1,0 +1,33 @@
+--------- beginning of main
+12-14 21:35:25.267  1829  1829 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:35:25.272  1829  1829 W hi.clash.royal: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:35:25.322  1829  1829 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:35:25.323  1829  1829 I hi.clash.royal: The ClassLoaderContext is a special shared library.
+12-14 21:35:25.338  1829  1829 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:25.339  1829  1829 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:25.339  1829  1829 I MultiDex: VM with version 2.1.0 has multidex support
+12-14 21:35:25.347  1829  1829 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: FATAL EXCEPTION: main
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: Process: com.hihi.clash.royale, PID: 1829
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: java.lang.UnsatisfiedLinkError: dlopen failed: "/data/user/0/com.hihi.clash.royale/files/xxxxx" is for EM_AARCH64 (183) instead of EM_X86_64 (62)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at java.lang.Runtime.load0(Runtime.java:939)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at java.lang.System.load(System.java:1628)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at com.hihi.clash.royale.GRCDBEtTU.lxjjPK(Unknown Source:0)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at com.hihi.clash.royale.bZM2JS.DjKZDL(Unknown Source:174)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at com.hihi.clash.royale.bZM2JS.lxjjPK(Unknown Source:58)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.support.multidex.MultiDex.install(Unknown Source:5)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at com.hihi.clash.royale.hihiclashroyale.attachBaseContext(Unknown Source:3)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.app.Application.attach(Application.java:351)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.app.Instrumentation.newApplication(Instrumentation.java:1159)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.app.LoadedApk.makeApplication(LoadedApk.java:1260)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6690)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.app.ActivityThread.access$1300(ActivityThread.java:237)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1913)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:35:25.347  1829  1829 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:35:25.612  1829  1829 I Process : Sending signal. PID: 1829 SIG: 9

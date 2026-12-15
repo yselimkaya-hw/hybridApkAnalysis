@@ -1,0 +1,37 @@
+--------- beginning of main
+12-14 21:38:33.262  1830  1830 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:38:33.263  1830  1830 W edu.homeworkdo: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:38:33.271  1830  1830 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:38:33.272  1830  1830 I edu.homeworkdo: The ClassLoaderContext is a special shared library.
+12-14 21:38:33.278  1830  1830 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:38:33.278  1830  1830 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:38:33.299  1830  1830 V Logger  : initializing... 
+12-14 21:38:33.308  1830  1830 W d       : Unable to create external cache directory
+12-14 21:38:33.334  1830  1830 D Common_Static: sRootPath = /storage/emulated/0/
+12-14 21:38:33.338  1830  1830 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: FATAL EXCEPTION: main
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: Process: com.software.malataedu.homeworkdog, PID: 1830
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: java.lang.UnsatisfiedLinkError: dlopen failed: library "libHomeworkDogJni.so" not found
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1087)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1008)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at java.lang.System.loadLibrary(System.java:1664)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at com.software.malataedu.homeworkdog.engine.EngineFile.<clinit>(Unknown Source:26)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at com.software.malataedu.homeworkdog.engine.EngineFile.initEngine(Native Method)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at com.software.malataedu.homeworkdog.SplashActivity.onCreate(Unknown Source:23)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:7994)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:7978)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1309)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3404)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3595)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:85)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2066)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7664)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-14 21:38:33.339  1830  1830 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-14 21:38:33.541  1830  1830 I Process : Sending signal. PID: 1830 SIG: 9

@@ -1,0 +1,33 @@
+--------- beginning of main
+12-14 21:38:41.366  1828  1828 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:38:41.366  1828  1828 W bknnfm.xwscmno: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:38:41.367  1828  1828 I ndk_translation: Initialized NDK translation (armv7l)
+12-14 21:38:41.469  1828  1828 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:38:41.470  1828  1828 I bknnfm.xwscmno: The ClassLoaderContext is a special shared library.
+12-14 21:38:41.489  1828  1828 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:38:41.490  1828  1828 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:38:41.513  1828  1828 I WebViewFactory: Loading com.android.webview version 125.0.6422.113 (code 642211307)
+12-14 21:38:41.515  1828  1828 I bknnfm.xwscmno: The ClassLoaderContext is a special shared library.
+12-14 21:38:41.517  1828  1828 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/x86:/system/product/app/webview/webview.apk!/lib/x86:/product/lib:/system/product/lib
+12-14 21:38:41.526  1828  1828 I cr_WVCFactoryProvider: version=125.0.6422.113 (642211307) minSdkVersion=26 isBundle=false multiprocess=true packageId=2
+12-14 21:38:41.532  1828  1828 I cr_LibraryLoader: Successfully loaded native library
+12-14 21:38:41.532  1828  1828 I cr_CachingUmaRecorder: Flushed 5 samples from 5 histograms, 0 samples were dropped.
+12-14 21:38:41.535  1828  1828 I cr_CombinedPProvider: #registerProvider() provider:WV.G6@504917b isPolicyCacheEnabled:false policyProvidersSize:0
+12-14 21:38:41.535  1828  1828 I cr_PolicyProvider: #setManagerAndSource() 0
+12-14 21:38:41.541  1828  1828 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-14 21:38:41.552  1828  1828 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-14 21:38:41.552  1828  1828 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-14 21:38:41.553  1828  1828 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-14 21:38:41.553  1828  1828 I cr_CombinedPProvider: #flushPolicies()
+12-14 21:38:41.564  1828  1828 I TetheringManager: registerTetheringEventCallback:ovbknnfm.xwscmnoi
+12-14 21:38:41.660  1828  1828 W linker  : Warning: "/data/app/~~2qxi-Tgsh8-doJMwaDcD8w==/ovbknnfm.xwscmnoi-tNgmBT8ODfMYESFxTzLxfw==/lib/arm/libwshtmclib.so" has text relocations and will not work when the app moves to API level 23 or later (https://android.googlesource.com/platform/bionic/+/master/Text-Relocations-Enforced-for-API-level-23) (allowing for now because this app's target API level is still 9)
+12-14 21:38:41.725  1828  1899 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+12-14 21:38:41.733  1828  1899 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-14 21:38:41.734  1828  1869 I bknnfm.xwscmno: Starting a blocking GC NativeAlloc
+12-14 21:38:41.734  1828  1828 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-14 21:38:41.772  1828  1828 I Gralloc4: mapper 4.x is not supported
+12-14 21:38:41.772  1828  1828 W Gralloc3: mapper 3.x is not supported
+12-14 21:38:41.789  1828  1905 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-14 21:38:57.780  1828  1843 I bknnfm.xwscmno: Thread[6,tid=1843,WaitingInMainSignalCatcherLoop,Thread*=0xe7800e10,peer=0x13440d28,"Signal Catcher"]: reacting to signal 3
+12-14 21:38:57.781  1828  1843 I bknnfm.xwscmno: 
+12-14 21:38:58.217  1828  1843 I bknnfm.xwscmno: Wrote stack traces to tombstoned

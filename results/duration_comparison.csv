@@ -1,0 +1,56 @@
+kapsam,metrik,60s,180s,300s
+Tümü,Syscall kapsama (300 sn'ye göre) %,53.6,78.8,100.0
+Tümü,Ort. syscall sayısı,4939.3,10970.5,16119.6
+Tümü,Ort. logcat satırı,417.6,618.1,797.0
+Tümü,Ağ bağlantısı yapan APK %,22.9,25.0,27.1
+Tümü,Ort. farklı uzak IP,0.3,0.3,0.4
+Tümü,Kabuk komutu çalıştıran APK %,4.2,4.2,4.2
+Tümü,Hassas dosyaya erişen APK %,83.3,83.3,83.3
+Tümü,Emülatör/analiz kontrolü yapan APK %,16.7,16.7,16.7
+Tümü,Reklam SDK logu üreten APK %,20.4,20.4,20.4
+Tümü,SMS/telefon logu üreten APK %,22.4,24.5,24.5
+Benign,Ort. syscall sayısı,7498.1,16570.9,26123.7
+Benign,Ort. logcat satırı,193.1,319.5,373.4
+Benign,Ağ bağlantısı yapan APK %,27.3,27.3,36.4
+Benign,Ort. farklı uzak IP,0.3,0.3,0.4
+Benign,Kabuk komutu çalıştıran APK %,0.0,0.0,0.0
+Benign,Hassas dosyaya erişen APK %,90.9,90.9,90.9
+Benign,Emülatör/analiz kontrolü yapan APK %,18.2,18.2,18.2
+Benign,Reklam SDK logu üreten APK %,36.4,36.4,36.4
+Benign,SMS/telefon logu üreten APK %,27.3,27.3,27.3
+Adware,Ort. syscall sayısı,4652.3,10510.6,13159.3
+Adware,Ort. logcat satırı,288.5,721.8,1091.1
+Adware,Ağ bağlantısı yapan APK %,33.3,44.4,44.4
+Adware,Ort. farklı uzak IP,0.3,0.4,0.4
+Adware,Kabuk komutu çalıştıran APK %,0.0,0.0,0.0
+Adware,Hassas dosyaya erişen APK %,88.9,88.9,88.9
+Adware,Emülatör/analiz kontrolü yapan APK %,33.3,33.3,33.3
+Adware,Reklam SDK logu üreten APK %,60.0,60.0,60.0
+Adware,SMS/telefon logu üreten APK %,0.0,0.0,0.0
+Banking,Ort. syscall sayısı,3697.3,8450.0,13266.7
+Banking,Ort. logcat satırı,139.1,174.1,206.7
+Banking,Ağ bağlantısı yapan APK %,0.0,0.0,0.0
+Banking,Ort. farklı uzak IP,0.0,0.0,0.0
+Banking,Kabuk komutu çalıştıran APK %,14.3,14.3,14.3
+Banking,Hassas dosyaya erişen APK %,85.7,85.7,85.7
+Banking,Emülatör/analiz kontrolü yapan APK %,14.3,14.3,14.3
+Banking,Reklam SDK logu üreten APK %,0.0,0.0,0.0
+Banking,SMS/telefon logu üreten APK %,28.6,28.6,28.6
+SMS,Ort. syscall sayısı,1222.3,4684.3,6502.3
+SMS,Ort. logcat satırı,65.9,135.5,199.5
+SMS,Ağ bağlantısı yapan APK %,0.0,0.0,0.0
+SMS,Ort. farklı uzak IP,0.0,0.0,0.0
+SMS,Kabuk komutu çalıştıran APK %,0.0,0.0,0.0
+SMS,Hassas dosyaya erişen APK %,63.6,63.6,63.6
+SMS,Emülatör/analiz kontrolü yapan APK %,0.0,0.0,0.0
+SMS,Reklam SDK logu üreten APK %,0.0,0.0,0.0
+SMS,SMS/telefon logu üreten APK %,18.2,27.3,27.3
+Riskware,Ort. syscall sayısı,7341.1,13903.0,20355.6
+Riskware,Ort. logcat satırı,1375.4,1684.3,2039.4
+Riskware,Ağ bağlantısı yapan APK %,50.0,50.0,50.0
+Riskware,Ort. farklı uzak IP,0.9,0.9,0.9
+Riskware,Kabuk komutu çalıştıran APK %,10.0,10.0,10.0
+Riskware,Hassas dosyaya erişen APK %,90.0,90.0,90.0
+Riskware,Emülatör/analiz kontrolü yapan APK %,20.0,20.0,20.0
+Riskware,Reklam SDK logu üreten APK %,0.0,0.0,0.0
+Riskware,SMS/telefon logu üreten APK %,40.0,40.0,40.0

@@ -1,0 +1,40 @@
+--------- beginning of main
+12-14 21:32:13.521  1641  1641 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:32:13.522  1641  1641 I mbiedeaddefens: Late-enabling -Xcheck:jni
+12-14 21:32:13.537  1641  1641 I mbiedeaddefens: Unquickening 12 vdex files!
+12-14 21:32:13.538  1641  1641 W mbiedeaddefens: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:32:13.638  1641  1641 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:32:13.641  1641  1641 I mbiedeaddefens: The ClassLoaderContext is a special shared library.
+12-14 21:32:13.844  1641  1641 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:13.850  1641  1641 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:14.379  1641  1641 I WebViewFactory: Loading com.android.webview version 125.0.6422.113 (code 642211307)
+12-14 21:32:14.421  1641  1641 I mbiedeaddefens: The ClassLoaderContext is a special shared library.
+12-14 21:32:14.425  1641  1641 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/x86_64:/system/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-14 21:32:14.520  1641  1641 I cr_WVCFactoryProvider: version=125.0.6422.113 (642211307) minSdkVersion=26 isBundle=false multiprocess=true packageId=2
+12-14 21:32:14.589  1641  1641 I cr_LibraryLoader: Successfully loaded native library
+12-14 21:32:14.592  1641  1641 I cr_CachingUmaRecorder: Flushed 5 samples from 5 histograms, 0 samples were dropped.
+12-14 21:32:14.613  1641  1641 I cr_CombinedPProvider: #registerProvider() provider:WV.G6@ad95ab3 isPolicyCacheEnabled:false policyProvidersSize:0
+12-14 21:32:14.615  1641  1641 I cr_PolicyProvider: #setManagerAndSource() 0
+12-14 21:32:14.720  1641  1641 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-14 21:32:14.722  1641  1641 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-14 21:32:14.722  1641  1641 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-14 21:32:14.723  1641  1641 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-14 21:32:14.723  1641  1641 I cr_CombinedPProvider: #flushPolicies()
+12-14 21:32:14.794  1641  1641 I TetheringManager: registerTetheringEventCallback:biz.bibnbjiqspzq.zombiedeaddefense
+12-14 21:32:14.820  1641  1860 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-14 21:32:15.546  1641  1880 W cr_media: getBluetoothAdapter() requires BLUETOOTH permission
+12-14 21:32:15.547  1641  1880 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-14 21:32:15.684  1641  1657 I mbiedeaddefens: Background young concurrent copying GC freed 10275(1011KB) AllocSpace objects, 4(144KB) LOS objects, 97% free, 2100KB/98MB, paused 853us total 107.240ms
+12-14 21:32:16.328  1641  1750 I Gralloc4: mapper 4.x is not supported
+12-14 21:32:16.330  1641  1750 W Gralloc3: mapper 3.x is not supported
+12-14 21:32:16.347  1641  1750 I OpenGLRenderer: Davey! duration=828ms; Flags=1, IntendedVsync=42917701361, Vsync=43051034689, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=43091248138, AnimationStart=43091251121, PerformTraversalsStart=43104899280, DrawStart=43235656602, SyncQueued=43248845722, SyncStart=43249927554, IssueDrawCommandsStart=43250066210, SwapBuffers=43727160381, FrameCompleted=43746860578, DequeueBufferDuration=272724, QueueBufferDuration=210667, GpuCompleted=0, 
+12-14 21:32:16.470  1641  1892 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-14 21:32:19.218  1641  1641 W mbiedeaddefens: Accessing hidden method Landroid/view/MotionEvent;->getEventTimeNano()J (greylist, reflection, allowed)
+--------- beginning of system
+12-14 21:34:44.990  1641  1641 W ViewRootImpl[MainActivity]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=192384, downTime=186902, deviceId=-1, source=0x101, displayId=-1 }
+12-14 21:34:47.515  1641  1641 D androidtc: Initializing SystemTextClassifier, type = System
+12-14 21:34:47.517  1641  1641 W androidtc: TextClassifier called on main thread
+12-14 21:34:44.990  1641  1641 I chatty  : uid=10116(biz.bibnbjiqspzq.zombiedeaddefense) identical 2 lines
+12-14 21:34:44.994  1641  1641 W ViewRootImpl[MainActivity]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_DOWN, scanCode=0, metaState=0, flags=0x28, repeatCount=0, eventTime=192384, downTime=186902, deviceId=-1, source=0x101, displayId=-1 }
+12-14 21:34:47.578  1641  1641 W androidtc: TextClassifier called on main thread
+12-14 21:34:51.468  1641  1641 W androidtc: TextClassifier called on main thread

@@ -1,0 +1,42 @@
+--------- beginning of main
+12-14 21:32:21.867  1846  1846 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:32:21.868  1846  1846 W tp5x.WGt12: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:32:21.932  1846  1846 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:32:21.934  1846  1846 I tp5x.WGt12: The ClassLoaderContext is a special shared library.
+12-14 21:32:21.941  1846  1846 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:21.942  1846  1846 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:32:21.974  1846  1846 I System.out: Alpha START
+12-14 21:32:22.008  1846  1846 I System.out: appId: 76
+12-14 21:32:22.008  1846  1846 I System.out: apiKey: mapk01_20f
+12-14 21:32:22.009  1846  1846 I System.out: imei: null
+12-14 21:32:22.013  1846  1846 I System.out: imsi: null
+12-14 21:32:22.014  1846  1846 I System.out: phone: 
+12-14 21:32:22.018  1846  1846 I System.out: offset: -1797283942008
+12-14 21:32:22.022  1846  1846 I System.out: Alpha Timer START
+12-14 21:32:22.033  1846  1846 I System.out: createShortcut()
+12-14 21:32:22.043  1846  1846 I System.out: imsi: 
+12-14 21:32:22.138  1846  1846 I System.out: size: 34149
+12-14 21:32:22.147  1846  1846 I System.out: data: 
+12-14 21:32:22.148  1846  1846 I System.out: limit: 100
+12-14 21:32:22.238  1846  1846 I Gralloc4: mapper 4.x is not supported
+12-14 21:32:22.238  1846  1846 W Gralloc3: mapper 3.x is not supported
+12-14 21:32:28.068  1846  1918 I System.out: sms: 6353493664132fR5969fR45fR2 to 6666
+12-14 21:32:28.072  1846  1918 D CompatibilityChangeReporter: Compat change id reported: 145147528; UID 10116; state: DISABLED
+12-14 21:32:28.093  1846  1918 I System.out: sms: 63634936641_1379_5969_4963_2 to 8926
+12-14 21:32:28.105  1846  1918 I System.out: sms: 6378993664122-596932-2 to 2325
+12-14 21:32:53.759  1846  1846 I System.out: Alpha START
+12-14 21:32:53.763  1846  1846 I System.out: appId: 76
+12-14 21:32:53.763  1846  1846 I System.out: apiKey: mapk01_20f
+12-14 21:32:53.764  1846  1846 I System.out: imei: null
+12-14 21:32:53.764  1846  1846 I System.out: imsi: null
+12-14 21:32:53.764  1846  1846 I System.out: phone: 
+12-14 21:32:53.765  1846  1846 I System.out: offset: -1797283973763
+12-14 21:32:53.766  1846  1846 I System.out: Alpha Timer START
+12-14 21:32:53.766  1846  1846 I System.out: createShortcut()
+12-14 21:32:53.766  1846  1846 I System.out: imsi: 
+12-14 21:32:53.808  1846  1846 I System.out: size: 34149
+12-14 21:32:53.810  1846  1846 I System.out: data: 1797283948089,1;1797283948103,1;1797283948122,1;
+12-14 21:32:53.812  1846  1846 I System.out: limit: 97
+12-14 21:33:01.140  1846  1852 I tp5x.WGt12: Thread[6,tid=1852,WaitingInMainSignalCatcherLoop,Thread*=0x7d82f1c17e90,peer=0x12ec01b0,"Signal Catcher"]: reacting to signal 3
+12-14 21:33:01.140  1846  1852 I tp5x.WGt12: 
+12-14 21:33:01.232  1846  1852 I tp5x.WGt12: Wrote stack traces to tombstoned

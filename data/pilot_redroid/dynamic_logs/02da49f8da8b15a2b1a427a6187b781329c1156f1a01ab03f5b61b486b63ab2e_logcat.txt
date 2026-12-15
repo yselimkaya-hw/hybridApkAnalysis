@@ -1,0 +1,63 @@
+--------- beginning of main
+12-14 21:35:19.825  1898  1898 I Zygote  : seccomp disabled by setenforce 0
+12-14 21:35:19.825  1898  1898 W .aff.index.mai: Unexpected CPU variant for X86 using defaults: x86_64
+12-14 21:35:19.837  1898  1898 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-14 21:35:19.838  1898  1898 I .aff.index.mai: The ClassLoaderContext is a special shared library.
+12-14 21:35:19.845  1898  1898 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:19.845  1898  1898 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-14 21:35:19.846  1898  1898 I FirebaseInitProvider: FirebaseApp initialization unsuccessful
+12-14 21:35:19.863  1898  1898 I CrashlyticsCore: Initializing Crashlytics 2.3.9.119
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: Cannot find Google Play services package name.
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: android.content.pm.PackageManager$NameNotFoundException: com.google.android.gms
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:206)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:178)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.google.android.gms.internal.zzpv.getPackageInfo(Unknown Source:6)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.google.android.gms.common.zze.zzap(Unknown Source:21)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.google.android.gms.common.zze.zzao(Unknown Source:4)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.google.android.gms.common.zze.zzaj(Unknown Source:9)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.google.android.gms.common.zze.isGooglePlayServicesAvailable(Unknown Source:29)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.google.android.gms.common.GooglePlayServicesUtil.isGooglePlayServicesAvailable(Unknown Source:0)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.AdvertisingInfoReflectionStrategy.isGooglePlayServiceAvailable(AdvertisingInfoReflectionStrategy.java:52)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.AdvertisingInfoReflectionStrategy.getAdvertisingInfo(AdvertisingInfoReflectionStrategy.java:65)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.AdvertisingInfoProvider.getAdvertisingInfoFromStrategies(AdvertisingInfoProvider.java:118)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.AdvertisingInfoProvider.getAdvertisingInfo(AdvertisingInfoProvider.java:57)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.IdManager.getAdvertisingInfo(IdManager.java:301)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.IdManager.getAdvertisingId(IdManager.java:324)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.IdManager.getDeviceIdentifiers(IdManager.java:290)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.crashlytics.android.answers.SessionMetadataCollector.getMetadata(SessionMetadataCollector.java:34)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at com.crashlytics.android.answers.AnswersEventsHandler$4.run(AnswersEventsHandler.java:119)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.ExecutorUtils$1$1.onRun(ExecutorUtils.java:75)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at io.fabric.sdk.android.services.common.BackgroundPriorityRunnable.run(BackgroundPriorityRunnable.java:30)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: 	at java.lang.Thread.run(Thread.java:923)
+12-14 21:35:19.867  1898  1934 W GooglePlayServicesUtil: Google Play services is missing.
+12-14 21:35:19.886  1898  1898 I greenDAO: Creating tables for schema version 62
+12-14 21:35:26.578  1898  1908 I .aff.index.mai: Thread[6,tid=1908,WaitingInMainSignalCatcherLoop,Thread*=0x72f21ae01010,peer=0x12c40928,"Signal Catcher"]: reacting to signal 3
+12-14 21:35:26.580  1898  1908 I .aff.index.mai: 
+12-14 21:35:26.710  1898  1908 I .aff.index.mai: Wrote stack traces to tombstoned
+12-14 21:35:29.883  1898  1924 E Fabric  : Unknown error while loading Crashlytics settings. Crashes will be cached until settings can be retrieved.
+12-14 21:35:29.885  1898  1925 E Answers : Failed to retrieve settings
+12-14 21:35:29.885  1898  1924 W CrashlyticsCore: Received null settings, skipping initialization!
+12-14 21:35:30.085  1898  1898 W GooglePlayServicesUtil: Google Play services is missing.
+12-14 21:35:30.086  1898  2069 W GooglePlayServicesUtil: Google Play services is missing.
+12-14 21:35:30.087  1898  1898 I TetheringManager: registerTetheringEventCallback:com.aff.index.main
+12-14 21:35:30.089  1898  1898 I GAv4    : Google Analytics 9.0.80 is starting up. To enable debug logging on a device run:
+12-14 21:35:30.089  1898  1898 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-14 21:35:30.089  1898  1898 I GAv4    :   adb logcat -s GAv4
+12-14 21:35:30.095  1898  1898 I GAv4    : Logger is deprecated. To enable debug logging, please run:
+12-14 21:35:30.095  1898  1898 I GAv4    : adb shell setprop log.tag.GAv4 DEBUG
+12-14 21:35:30.097  1898  1898 E GAv4    : index out of range for prefix: &cd
+12-14 21:35:30.100  1898  2071 W GAv4    : AnalyticsReceiver is not registered or is disabled. Register the receiver for reliable dispatching on non-Google Play devices. See http://goo.gl/8Rd3yj for instructions.
+12-14 21:35:30.102  1898  1898 E GAv4    : index out of range for prefix: &cd
+12-14 21:35:30.103  1898  1898 I chatty  : uid=10116(com.aff.index.main) identical 1 line
+12-14 21:35:30.103  1898  1898 E GAv4    : index out of range for prefix: &cd
+12-14 21:35:30.104  1898  2071 W GAv4    : CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
+12-14 21:35:30.118  1898  2071 W GAv4    : AnalyticsService not registered in the app manifest. Hits might not be delivered reliably. See http://goo.gl/8Rd3yj for instructions.
+12-14 21:35:30.465  1898  1957 I Gralloc4: mapper 4.x is not supported
+12-14 21:35:30.465  1898  1957 W Gralloc3: mapper 3.x is not supported
+12-14 21:35:45.313  1898  2071 W GAv4    : Network compressed POST connection error: java.net.UnknownHostException: Unable to resolve host "ssl.google-analytics.com": No address associated with hostname

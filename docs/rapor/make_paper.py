@@ -177,7 +177,11 @@ para(
     "grup-güvenli bölme ile değerlendirilen Random Forest modeli, 185 örneklik test kümesinde %90,8 doğruluk ve "
     "0,899 Macro-F1 elde etmiştir. Ablation deneyleri sınıflandırma başarısının büyük bölümünün statik özniteliklerden "
     "geldiğini (yalnız statik: 0,894; yalnız dinamik: 0,684 Macro-F1), dinamik özniteliklerin ise tek başına anlamlı "
-    "ancak statik görünüme sınırlı ek katkı sağlayan bir sinyal taşıdığını göstermektedir. 60/180/300 saniyelik süre "
+    "ancak statik görünüme sınırlı ek katkı sağlayan bir sinyal taşıdığını göstermektedir. 5 katlı gruplu çapraz "
+    "doğrulamada statik ve hibrit modeller aynı ortalamaya (0,883) ulaşmış; dinamik katkının sınırlı kalmasının nedenleri "
+    "(kapalı ağ, SIM/telefon altyapısının olmaması, eski hedef SDK'lı örneklerin Android 11'de çökmesi, rastgele etkileşim) "
+    "ölçümlerle incelenmiştir. SHAP'te öne çıkan minSdk/targetSdk özniteliklerinin hem dönemsel bir veri seti farkını hem de "
+    "Android 6.0 öncesi izin modelinin kötüye kullanımını yansıttığı gösterilmiştir. 60/180/300 saniyelik süre "
     "karşılaştırması, davranış göstergelerinin büyük ölçüde ilk 60 saniyede ortaya çıktığını, 180 saniyenin ise "
     "300 saniyelik sistem çağrısı izinin %78,8'ini yakaladığını ortaya koymaktadır. Ayrıca Banking örneklerinin "
     "%39'unda (95/246) monkey olay enjeksiyonunun tamamen engellendiği gözlenmiş; bu durum etkileşim engelleyen bir "
@@ -360,11 +364,44 @@ para(
     "kod içinde doğrulanmaktadır."
 )
 para(
-    "İki model karşılaştırılmıştır: Random Forest (400 ağaç, class_weight=balanced, medyan doldurma + eksiklik göstergesi) ve "
-    "XGBoost (400 ağaç, derinlik 6, öğrenme oranı 0,05, alt örnekleme 0,85; eksik değerleri yerel olarak işler). Değerlendirmede "
-    "doğruluk, sınıf bazlı ve makro ortalamalı precision, recall, F1 ve karışıklık matrisi raporlanmıştır (madde 14). Ek olarak "
-    "Benign örneklerin zararlı olarak işaretlenme oranı (yanlış alarm) ayrıca izlenmiştir. Ablation için aynı bölme üzerinde yedi "
-    "öznitelik alt kümesi eğitilmiş; açıklanabilirlik için en iyi modele SHAP TreeExplainer uygulanmıştır."
+    "İki ağaç tabanlı model karşılaştırılmıştır. Random Forest [9], her biri eğitim kümesinin bootstrap örneklemiyle ve her "
+    "bölmede rastgele seçilen bir öznitelik alt kümesiyle büyütülen bağımsız karar ağaçlarının oylamasıdır. XGBoost [10] ise "
+    "ağaçları sırayla, her yeni ağaç bir öncekilerin hatasını (kayıp fonksiyonunun gradyanını) düzeltecek şekilde ekleyen bir "
+    "gradyan artırma (boosting) yöntemidir. Kullanılan hiperparametreler Tablo 2'de verilmiştir (scikit-learn 1.10, xgboost 3.4). "
+    "Değerler literatürde yaygın, aşırı öğrenmeye karşı muhafazakâr başlangıç değerleri olarak önceden sabitlenmiş; test kümesi "
+    "üzerinde hiperparametre araması yapılmamıştır. Tabloda \"varsayılan\" olarak işaretlenen değerler kodda açıkça "
+    "verilmemiş, kütüphanenin varsayılanı kullanılmıştır."
+)
+table(
+    "Model hiperparametreleri (05_train_evaluate.py, make_models).",
+    ["Parametre", "Random Forest", "XGBoost", "Anlamı"],
+    [
+        ["Ağaç sayısı", "n_estimators = 400", "n_estimators = 400", "Topluluktaki ağaç sayısı"],
+        ["Ağaç derinliği", "max_depth = None (sınırsız, varsayılan)", "max_depth = 6", "Bir ağacın en fazla bölme seviyesi"],
+        ["Öğrenme oranı", "—", "learning_rate = 0,05", "Her yeni ağacın katkısının küçültülme oranı"],
+        ["Satır örnekleme", "bootstrap = True (varsayılan)", "subsample = 0,85", "Her ağacın gördüğü eğitim örneği payı"],
+        ["Öznitelik örnekleme", "max_features = \"sqrt\" (varsayılan; bölme başına ≈11)", "colsample_bytree = 0,85",
+         "Bölme/ağaç başına aday öznitelik oranı"],
+        ["Bölme ölçütü / kayıp", "criterion = \"gini\" (varsayılan)", "objective = multi:softprob, eval_metric = mlogloss",
+         "Düğüm saflığı / çok sınıflı log-kayıp"],
+        ["Yaprak sınırları", "min_samples_split = 2, min_samples_leaf = 1 (varsayılan)",
+         "min_child_weight = 1, gamma = 0, reg_lambda = 1 (varsayılan)", "Bölme ve düzenlileştirme eşikleri"],
+        ["Sınıf dengesi", "class_weight = \"balanced\"", "yok (tüm örnekler eşit ağırlıklı)", "Az örnekli sınıfa (Banking) ek ağırlık"],
+        ["Eksik değer", "SimpleImputer(median, add_indicator=True)", "yerel (sparsity-aware bölme)", "NaN değerlerin işlenmesi"],
+        ["Diğer", "random_state = 42, n_jobs = −1", "tree_method = hist (varsayılan), random_state = 42", "Tekrarlanabilirlik, hız"],
+    ],
+    [2.7, 4.6, 4.6, 4.5],
+    font=8.5,
+    center_cols=set(),
+)
+para(
+    "İki model arasındaki önemli bir fark sınıf ağırlıklandırmasıdır: Random Forest class_weight=balanced ile 122 örnekli Banking "
+    "sınıfının hatalarını daha ağır cezalandırırken, XGBoost tüm örneklere eşit ağırlık vermektedir. XGBoost'un özellikle Banking "
+    "sınıfında geride kalması (Bölüm 7.2) kısmen bu farka bağlanabilir. Değerlendirmede doğruluk, sınıf bazlı ve makro ortalamalı "
+    "precision, recall, F1 ve karışıklık matrisi raporlanmıştır (madde 14). Ek olarak Benign örneklerin zararlı olarak işaretlenme "
+    "oranı (yanlış alarm) ayrıca izlenmiştir. Ablation için aynı bölme üzerinde yedi öznitelik alt kümesi eğitilmiş; açıklanabilirlik "
+    "için en iyi modele SHAP TreeExplainer uygulanmıştır. Tek test katının yarattığı belirsizliği ölçmek için alt kümeler ayrıca "
+    "aynı gruplarla 5 katlı çapraz doğrulamayla da değerlendirilmiştir (10_dynamic_diagnostics.py)."
 )
 
 # ---------------------------------------------------------------------------
@@ -418,7 +455,9 @@ table(
     bold_rows=(0,),
 )
 para(
-    "En iyi model Random Forest olmuştur (Tablo 3). Sınıf bazında en yüksek F1 SMS (0,961), Benign (0,925) ve Adware (0,921) "
+    "En iyi model Random Forest olmuştur (Tablo 4). İki model arasındaki farkın büyük bölümü Banking sınıfından gelmektedir: "
+    "Banking recall değeri Random Forest'ta 0,760, sınıf ağırlıklandırması kullanılmayan XGBoost'ta ise 0,600'dür (F1 0,792'ye "
+    "karşı 0,698). Sınıf bazında en yüksek F1 SMS (0,961), Benign (0,925) ve Adware (0,921) "
     "sınıflarında elde edilmiş; Riskware 0,895'te kalmıştır. En zayıf sınıf, hem en az eğitim örneğine sahip hem de davranışsal "
     "olarak en heterojen sınıf olan Banking'dir (F1 0,792; precision 0,826, recall 0,760). Karışıklık matrisi (Şekil 3), Banking "
     "örneklerinin 25'ten 5'inin Adware olarak sınıflandırıldığını göstermektedir; iki sınıf da yoğun reklam/izin kullanan paketleme "
@@ -433,7 +472,8 @@ para(
     "tam hibrit modele (0,899) çok yakın bir sonuç verirken, yalnız dinamik öznitelikler 0,684'te kalmıştır. Dinamik görünüm içinde "
     "logcat (0,617) ve strace (0,601) birbirine yakın, birleşimleri ise belirgin biçimde daha iyidir. En yüksek değer statik + logcat "
     "kümesinde (0,906) görülmüştür; ancak alt kümeler arasındaki 0,01 düzeyindeki farklar tek bir 185 örneklik test katında istatistiksel "
-    "olarak ayırt edilebilir değildir. Bu nedenle sonuç, \"dinamik öznitelikler statik görünüme sınırlı ek katkı sağlamaktadır\" "
+    "olarak ayırt edilebilir değildir. Nitekim 5 katlı çapraz doğrulamada yalnız statik ve tam hibrit modellerin ortalaması aynıdır "
+    "(0,883; Bölüm 7.7). Bu nedenle sonuç, \"dinamik öznitelikler statik görünüme ölçülebilir bir ek katkı sağlamamaktadır\" "
     "biçiminde yorumlanmalıdır."
 )
 figure("fig_ablation.png", "Öznitelik alt kümelerine göre Macro-F1 (Random Forest).", 14.5)
@@ -442,18 +482,92 @@ doc.add_heading("7.4 Açıklanabilirlik (SHAP)", level=2)
 para(
     "Ortalama mutlak SHAP değerine göre en etkili 15 özniteliğin tamamı statiktir (Şekil 5, öneri 1). Kod hacmini gösteren DEX metot ve "
     "sınıf sayıları ilk sıralardadır; bunu reklam SDK API'leri (Adware), SEND_SMS / RECEIVE_SMS izinleri ve telefon API'leri (SMS), "
-    "reflection, uzun Base64 dizgeleri ve su/root göstergeleri (gizleme ve yetki yükseltme) izlemektedir. minSdk ve targetSdk "
-    "değerlerinin yüksek etkisi, veri setindeki sınıfların farklı dönemlerde geliştirilmiş olmasından kaynaklanan bir veri seti "
-    "yanlılığına işaret edebilir. En etkili dinamik öznitelikler (hassas dosya açma sayısı, recvfrom, write, clone sistem çağrıları "
-    "ve saniye başına çağrı) sıralamada yaklaşık 40. sıradan itibaren yer almaktadır."
+    "reflection, uzun Base64 dizgeleri ve su/root göstergeleri (gizleme ve yetki yükseltme) izlemektedir. Manifestten okunan "
+    "minSdkVersion (4. sıra) ve targetSdkVersion (7. sıra) özniteliklerinin bu kadar yukarıda olması ayrıca incelenmiştir "
+    "(Bölüm 7.5). En etkili dinamik öznitelikler (hassas dosya açma sayısı, recvfrom, write, clone sistem çağrıları ve saniye "
+    "başına çağrı) sıralamada ancak 41. sıradan itibaren yer almaktadır. Öznitelik gruplarına göre toplam SHAP payı statik "
+    "için %87,8, strace için %7,8, logcat için %3,6 ve çalışma zamanı ölçümleri için %0,9'dur."
+)
+para(
+    "SHAP değeri, bir özniteliğin belirli bir örnekte modelin tahminini ortalama tahminden ne kadar uzaklaştırdığını oyun "
+    "teorisindeki Shapley değerleriyle hesaplar [8]. Dolayısıyla SHAP, \"bu öznitelik zararlılığın nedenidir\" demez; "
+    "\"model kararını verirken bu özniteliğe bakmıştır\" der. Bir özniteliğin SHAP'te üst sıralarda yer alması, onun veri "
+    "setinde sınıfları ayırdığını gösterir; bu ayrımın güvenlik açısından anlamlı mı yoksa veri setine özgü bir yan etki mi "
+    "olduğu ayrıca incelenmelidir. Aşağıda SDK öznitelikleri için bu inceleme yapılmıştır."
 )
 figure("fig_shap.png", "Tam hibrit Random Forest modelinde en etkili 15 öznitelik (ortalama |SHAP|).", 13.5)
 
-doc.add_heading("7.5 Analiz süresi karşılaştırması (60 / 180 / 300 sn)", level=2)
+doc.add_heading("7.5 SDK sürüm öznitelikleri: minSdk, targetSdk ve maxSdk", level=2)
+para(
+    "Android manifestindeki <uses-sdk> etiketi, bir uygulamanın hangi Android sürümleriyle çalışacağını üç öznitelikle bildirir. "
+    "Değerler API seviyesi olarak verilir (ör. API 9 = Android 2.3, API 23 = Android 6.0, API 30 = Android 11):"
+)
+bullets(
+    [
+        ("minSdkVersion: ", "Uygulamanın kurulabileceği en düşük API seviyesidir. Sistem, API seviyesi bundan düşük bir cihaza "
+         "kurulumu reddeder. Küçük bir değer, uygulamanın çok eski cihazları da desteklemek istediğini, dolayısıyla genellikle eski "
+         "bir geliştirme araç setiyle derlendiğini gösterir."),
+        ("targetSdkVersion: ", "Uygulamanın geliştirildiği ve test edildiği hedef API seviyesidir. Android, yeni sürümlerde gelen "
+         "güvenlik kısıtlarını yalnızca bu değeri yeterince yüksek olan uygulamalara uygular; düşük hedefli uygulamalar için eski "
+         "davranışı uyumluluk modunda sürdürür. Tanımlanmamışsa minSdkVersion değerine eşit kabul edilir. Güvenlik açısından en kritik "
+         "eşik API 23'tür: targetSdk < 23 olan uygulamaların tehlikeli izinleri (SEND_SMS, READ_CONTACTS vb.) kurulum anında tek "
+         "seferde verilir; ≥ 23 olanlar ise bu izinleri çalışma anında kullanıcıdan tek tek istemek zorundadır."),
+        ("maxSdkVersion: ", "Uygulamanın kurulabileceği en yüksek API seviyesidir. Android 2.0.1'den sonra kurulumda denetlenmemekte, "
+         "Google tarafından da kullanılması önerilmemektedir; pratikte neredeyse hiçbir uygulama tanımlamaz."),
+    ]
+)
+para(
+    "Üç değer 09_sdk_analysis.py ile 1.246 geçerli APK'nın manifestinden çıkarılmıştır (Tablo 5, Şekil 6). Modelde minSdk ve "
+    "targetSdk birer sayısal öznitelik olarak kullanılmış; targetSdk tanımlanmamışsa değer NaN bırakılmış ve eksiklik göstergesi "
+    "(missingindicator_static_target_sdk) ayrı bir öznitelik olarak modele girmiştir."
+)
+table(
+    "Sınıf bazında SDK sürüm değerleri (1.246 APK).",
+    ["Sınıf", "minSdk medyan", "minSdk ≤ 9", "targetSdk tanımsız", "targetSdk medyan*", "targetSdk ≥ 23*", "maxSdk tanımlı"],
+    [
+        ["Benign", "14", "%24,0", "%1,6", "23", "%50,4", "%1,2 (3)"],
+        ["Adware", "7", "%95,6", "%71,2", "15", "%0", "%0"],
+        ["Banking", "8", "%79,3", "%29,7", "17", "%3,5", "%1,6 (4)"],
+        ["SMS", "5", "%96,4", "%32,0", "7", "%0", "%0"],
+        ["Riskware", "8", "%73,2", "%20,4", "21", "%4,5", "%0,4 (1)"],
+    ],
+    [2.2, 2.1, 2.0, 2.5, 2.4, 2.4, 2.4],
+)
+para("* targetSdk'yı tanımlayan APK'lar üzerinden hesaplanmıştır.", size=8.5, italic=True)
+figure("fig_sdk.png", "Sınıf bazında targetSdkVersion kategorileri ve minSdkVersion dağılımı.", 16)
+para(
+    "targetSdk'nın SHAP'te neden öne çıktığı tabloda açıkça görülmektedir. Benign uygulamaların yarısı API 23 ve üzerini hedeflerken "
+    "dört zararlı sınıfın hiçbirinde bu oran %5'i geçmemektedir. Aynı şekilde minSdk medyanı Benign'de 14 (Android 4.0), zararlı "
+    "sınıflarda ise 5–8'dir (Android 2.0–2.2). Ayrıca targetSdk'yı hiç tanımlamayan APK oranı Adware'de %71, Benign'de yalnızca %1,6'dır; "
+    "bu nedenle eksiklik göstergesi de SHAP sıralamasında 38. sıraya yükselmiştir. Bu ayrımın iki açıklaması vardır ve ikisi birlikte "
+    "geçerlidir:"
+)
+bullets(
+    [
+        ("Güvenlik açısından anlamlı sinyal: ", "Düşük targetSdk, Android 6.0 ile gelen çalışma zamanı izin modelinden kaçınmanın en "
+         "basit yoludur. targetSdk < 23 olan bir SMS trojanı SEND_SMS iznini kurulumda, kullanıcıya ayrıca sormadan alır. Zararlıların "
+         "tamamına yakınının bu eşiğin altında kalması bu nedenle tesadüf değildir. Benzer şekilde targetSdk'nın hiç tanımlanmaması, "
+         "otomatik araçlarla yeniden paketlenmiş (repackaged) veya özensiz üretilmiş manifestlerin tipik bir izidir."),
+        ("Veri setine özgü dönemsel fark: ", "CICMalDroid 2020'deki zararlı örneklerin çoğu eski Android sürümleri döneminde "
+         "geliştirilmiştir; Benign örnekler ise daha güncel mağaza uygulamalarıdır. Bu durumda model kısmen \"uygulamanın yaşını\" "
+         "öğrenmektedir. Bu ipucu güncel zararlılara (bugün mağazaların zorunlu kıldığı yüksek targetSdk değerleriyle gelen) "
+         "genellenmeyebilir."),
+    ]
+)
+para(
+    "Modelin bu ipucuna ne kadar bağımlı olduğunu ölçmek için minSdk ve targetSdk modelden çıkarılarak 5 katlı gruplu çapraz doğrulama "
+    "tekrarlanmıştır. Macro-F1 yalnız statik modelde 0,883'ten 0,875'e, tam hibrit modelde 0,883'ten 0,881'e düşmüştür (Şekil 8). Kayıp, "
+    "katlar arası standart sapmanın (0,015–0,022) altındadır. Yani SDK öznitelikleri SHAP'te üst sıralarda olsa da taşıdıkları bilgi "
+    "büyük ölçüde diğer statik özniteliklerde (eski API kullanımı, izin profili, DEX boyutu) de mevcuttur ve model yalnızca SDK sürümüne "
+    "dayanarak karar vermemektedir. maxSdkVersion ise 1.246 APK'nın yalnızca 8'inde (Benign 3, Banking 4, Riskware 1; değerler 12–23) "
+    "tanımlı olduğundan ayırt edici bilgi taşımamakta ve öznitelik kümesine alınmamıştır."
+)
+
+doc.add_heading("7.6 Analiz süresi karşılaştırması (60 / 180 / 300 sn)", level=2)
 para(
     "Öneri 3 kapsamında her sınıftan örneklerle 63 APK izole ortamda tek seferde 300 saniye çalıştırılmış, SUCCESS olan 49 koşumun "
     "logları zaman damgasına göre ilk 60, 180 ve 300 saniyelik kesitlerde ayrıştırılmıştır. Böylece üç süre aynı koşumdan "
-    "karşılaştırılmış, çalıştırmalar arası rastgelelik ortadan kaldırılmıştır (Şekil 6, Tablo 4)."
+    "karşılaştırılmış, çalıştırmalar arası rastgelelik ortadan kaldırılmıştır (Şekil 7, Tablo 6)."
 )
 figure("fig_sure.png", "Gözlem süresine göre yakalanan davranış göstergeleri (49 SUCCESS koşum).", 15)
 table(
@@ -476,13 +590,92 @@ para(
     "arasında makul bir denge olduğunu desteklemektedir."
 )
 
+doc.add_heading("7.7 Dinamik analiz neden sınırlı katkı sağladı?", level=2)
+para(
+    "Dinamik özniteliklerin hibrit modele katkısının neden sınırlı kaldığı 10_dynamic_diagnostics.py ile üç açıdan incelenmiştir: "
+    "tek test katından kaynaklanan belirsizlik, dinamik görünümün sınıf bazında ayırt ediciliği ve sandbox içinde davranışın gerçekten "
+    "ortaya çıkıp çıkmadığı."
+)
+figure("fig_cv.png", "5 katlı gruplu çapraz doğrulamada Macro-F1 (Random Forest; noktalar tek tek katları gösterir).", 14)
+para(
+    "Çapraz doğrulama (Şekil 8): Yalnız statik ve tam hibrit modeller 5 katta aynı ortalamaya (0,883) ulaşmıştır. Tek test katında "
+    "görülen 0,894 / 0,899 farkı bu nedenle gerçek bir iyileşme değil, bölmeye bağlı bir dalgalanmadır. Yalnız dinamik model 0,692 ± 0,052 "
+    "ile anlamlı ama hem daha zayıf hem de katlar arasında çok daha kararsız bir sinyal taşımaktadır."
+)
+table(
+    "Çapraz doğrulama tahminlerinden (out-of-fold) sınıf bazında F1.",
+    ["Sınıf", "Yalnız statik", "Yalnız dinamik", "Fark"],
+    [
+        ["Benign", "0,932", "0,753", "−0,179"],
+        ["Adware", "0,931", "0,693", "−0,238"],
+        ["Banking", "0,720", "0,460", "−0,260"],
+        ["SMS", "0,951", "0,786", "−0,165"],
+        ["Riskware", "0,887", "0,800", "−0,087"],
+    ],
+    [3.0, 3.0, 3.0, 2.6],
+)
+table(
+    "Sınıf bazında SUCCESS koşumlarda davranışın görülme oranı (%).",
+    ["Davranış (180 sn)", "Benign", "Adware", "Banking", "SMS", "Riskware"],
+    [
+        ["Ağ soketi açtı", "47,8", "31,8", "29,5", "3,5", "53,0"],
+        ["Dış IP'ye bağlantı denedi", "44,3", "30,8", "23,0", "3,5", "53,0"],
+        ["Kabuk komutu çalıştırdı", "1,0", "1,5", "9,8", "0,0", "8,5"],
+        ["SMS / telefon ile ilgili log", "7,5", "1,5", "13,1", "24,8", "38,0"],
+        ["Overlay / erişilebilirlik logu", "8,0", "6,0", "6,6", "5,9", "5,0"],
+        ["Ölümcül istisna (uygulama çöktü)", "12,4", "8,5", "21,3", "45,0", "35,0"],
+        ["SecurityException", "0,5", "5,0", "0,8", "1,0", "21,0"],
+    ],
+    [5.6, 2.0, 2.0, 2.0, 2.0, 2.2],
+)
+para("Tablo 7 ve Tablo 8'deki ölçümler ile koşum istatistikleri birlikte değerlendirildiğinde, dinamik katkıyı sınırlayan nedenler şunlardır:")
+bullets(
+    [
+        ("1. Zararlı davranış tetiklenmeden uygulama çöküyor: ", "SUCCESS sayılan koşumlarda bile SMS örneklerinin %45'i, Riskware "
+         "örneklerinin %35'i gözlem süresi içinde ölümcül bir istisnayla sonlanmıştır (Benign'de %12). Tablo 5'te görüldüğü gibi bu "
+         "örneklerin çoğu Android 2.x için yazılmıştır ve Android 11'in kısıtları (arka plan hizmeti sınırları, kaldırılmış API'ler, "
+         "izin modeli) altında asıl yük çalışmadan çökmektedir. Bu durumda log ve sistem çağrısı izi zararlının davranışını değil, "
+         "çökme anını yansıtır."),
+        ("2. Ortamda SIM kart ve telefon altyapısı yok: ", "SMS trojanlarının temel davranışı ücretli numaralara SMS göndermektir. "
+         "Redroid container'ında modem ve SIM bulunmadığından bu çağrılar başarısız olmakta, SMS örneklerinin yalnızca %24,8'inde "
+         "SMS/telefon ile ilgili bir log satırı oluşmaktadır. SMS sınıfı statik olarak en kolay ayrılan sınıf olduğu halde (F1 0,951) "
+         "dinamikte bu ayrımı koruyamamaktadır."),
+        ("3. Ağ bilinçli olarak kapalı: ", "Güvenlik gereği VM'nin internet erişimi yoktur (Bölüm 4.1). Komuta-kontrol sunucusuna "
+         "ulaşamayan zararlılar ek yük indirememekte ve talimat alamamaktadır. Ağ bağlantısı deneyen APK oranı en yüksek Riskware ve "
+         "Benign'dedir (%53 ve %44); yani ağ etkinliği zararlılığı değil, uygulamanın genel olarak ağ kullanan bir uygulama olmasını "
+         "yansıtmaktadır. SMS örneklerinin neredeyse hiçbiri (%3,5) ağ kullanmamaktadır."),
+        ("4. Rastgele etkileşim derin akışlara ulaşamıyor: ", "Monkey rastgele dokunma üretir; giriş ekranı, hesap oluşturma veya "
+         "belirli bir hedef uygulamanın açılmasını bekleyen bankacılık trojanları (overlay saldırısı) bu şekilde tetiklenemez. "
+         "Overlay/erişilebilirlik logları tüm sınıflarda benzer düzeydedir (%5–8) ve ayırt edici değildir. Ayrıca monkey'i tamamen "
+         "engelleyen 95 Banking koşumu PARTIAL sayılarak eğitimden çıkarıldığından, eğitimde kalan Banking örnekleri davranışı en az "
+         "belirgin olanlardır; Banking dinamik F1 değerinin 0,460'ta kalması bununla uyumludur."),
+        ("5. Süreyi uzatmak çözüm değil: ", "Bölüm 7.6, ikili davranış göstergelerinin ilk 60 saniyede doyduğunu göstermiştir. "
+         "Daha uzun gözlem iz hacmini artırmakta ama yeni davranış türü ortaya çıkarmamaktadır."),
+        ("6. Öznitelik tasarımı ve tekrar eden bilgi: ", "Dinamik öznitelikler büyük ölçüde sayımlardan (toplam sistem çağrısı, log "
+         "satırı) oluşur. Bu sayımlar uygulamanın boyutu ve arayüz yoğunluğuna bağlıdır ve sınıf içi varyansları yüksektir. Ayrıca "
+         "dinamikte görülen davranışların çoğu (ağ kullanımı, SMS, reflection) statik görünümde izin ve API çağrısı olarak zaten "
+         "mevcuttur. Statik model bu bilgiyi her örnekte, uygulama çökmüş olsa bile eksiksiz gördüğünden, dinamik görünüm ona yeni "
+         "bilgi eklememektedir. Çağrı sıraları (n-gram), çağrılan API'lerin argümanları gibi daha zengin temsiller bu sorunu "
+         "azaltabilir."),
+    ]
+)
+para(
+    "Özetle, dinamik görünümün zayıflığı yöntemin kendisinden çok, güvenlik gereği kısıtlanmış (ağsız, SIM'siz) ve modern bir Android "
+    "sürümünde eski zararlıların çalıştırıldığı ortamdan kaynaklanmaktadır. Sahte DNS/HTTP servisi (ör. INetSim) ile kontrollü ağ "
+    "simülasyonu, SMS/telefon olaylarını taklit eden bir modem katmanı, eski örnekler için daha eski bir Android imajı ve hedefli "
+    "arayüz otomasyonu dinamik katkıyı artırması beklenen iyileştirmelerdir. Buna karşın dinamik analiz, sınıflandırma "
+    "başarısından bağımsız olarak, her APK için analiste somut kanıt (bağlanılan IP'ler, çalıştırılan komutlar, çökme ve "
+    "etkileşim engelleme davranışı) sunmaya devam etmektedir."
+)
+
 # ---------------------------------------------------------------------------
 doc.add_heading("8. Tartışma ve Sınırlılıklar", level=1)
 bullets(
     [
-        ("Statik baskınlık: ", "Ablation ve SHAP sonuçları sınıflandırmada belirleyici sinyalin statik görünümden geldiğini göstermektedir. "
-         "Bunun olası nedenleri; izole ağ nedeniyle komuta-kontrol sunucusuna ulaşamayan örneklerin asıl yüklerini çalıştırmaması, monkey'in "
-         "rastgele etkileşiminin derin uygulama akışlarına ulaşamaması ve 180 saniyenin bazı gecikmeli davranışlar için kısa kalmasıdır."),
+        ("Statik baskınlık: ", "Ablation, SHAP ve çapraz doğrulama sonuçları sınıflandırmada belirleyici sinyalin statik görünümden "
+         "geldiğini göstermektedir. Bölüm 7.7'de ölçülen başlıca nedenler; eski örneklerin Android 11'de asıl yükü çalıştırmadan çökmesi, "
+         "SIM/modem olmaması, ağın güvenlik gereği kapalı olması ve monkey'in rastgele etkileşiminin derin uygulama akışlarına "
+         "ulaşamamasıdır."),
         ("Dinamik görünümün değeri: ", "Dinamik öznitelikler tek başına 0,684 Macro-F1 ile şans düzeyinin (0,20) çok üzerindedir ve statik "
          "analizden bağımsız bir kanıt sunar. Gizlenmiş veya dinamik kod yükleyen örneklerde statik görünümün zayıfladığı senaryolarda "
          "tamamlayıcı rol oynaması beklenir; ayrıca APK bazında üretilen davranış raporu (bağlanılan IP'ler, çalıştırılan komutlar) analist "
@@ -490,13 +683,15 @@ bullets(
         ("Banking sınıfı: ", "Etkileşim engelleme nedeniyle temiz örnek sayısı 122'de kalmış ve bu sınıfın F1 değeri en düşük olmuştur. "
          "PARTIAL koşumların başlatma anındaki kayıtlarıyla eğitime dahil edilmesi veya overlay'leri kapatan hedefli etkileşim betikleri "
          "gelecek çalışma olarak değerlendirilebilir."),
-        ("Değerlendirme kapsamı: ", "Sonuçlar tek bir grup-güvenli test katından (185 örnek) elde edilmiştir; katlar arası varyans "
-         "raporlanmamıştır. Küçük farkların yorumunda bu dikkate alınmalıdır."),
+        ("Değerlendirme kapsamı: ", "Ana sonuçlar tek bir grup-güvenli test katından (185 örnek) raporlanmıştır. 5 katlı çapraz "
+         "doğrulamada Macro-F1 standart sapması 0,015–0,022 olduğundan bu büyüklükteki farklar anlamlı kabul edilmemelidir. "
+         "Hiperparametre araması yapılmamıştır; ayarlanmış modellerle sonuçlar bir miktar değişebilir."),
         ("Ortam gerçekçiliği: ", "Süre çalışmasındaki örneklerin %16,7'si emülatör/analiz ortamı yoklaması yapmıştır. Redroid'in container tabanlı yapısı, "
          "Android 11 ile eski hedef SDK'lı uygulamalar arasındaki uyumsuzluklar ve ARM çeviri katmanı bazı örneklerin davranışını "
          "değiştirmiş olabilir."),
-        ("Veri seti yanlılığı: ", "SDK sürümü gibi döneme bağlı özniteliklerin yüksek etkisi, modelin kısmen zamana bağlı ipuçları "
-         "öğrenmiş olabileceğini düşündürmektedir; farklı dönemlerden örneklerle doğrulama gereklidir."),
+        ("Veri seti yanlılığı: ", "Zararlı örneklerin çok eski API seviyelerini hedeflemesi (Bölüm 7.5), modelin kısmen uygulamanın "
+         "dönemini öğrenmesine yol açmaktadır. SDK öznitelikleri çıkarıldığında kayıp küçük olsa da (0,008), aynı dönemsel fark başka "
+         "statik özniteliklere de yansımış olabilir; güncel zararlılarla ayrıca doğrulama gereklidir."),
     ]
 )
 

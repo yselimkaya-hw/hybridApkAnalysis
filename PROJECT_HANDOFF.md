@@ -156,3 +156,9 @@ mobil-proje/
 ### Makale ve sunum (2026-12-15)
 - `docs/rapor/Makale_Redroid_Hibrit_Analiz.docx` (10 sayfa) ve `docs/rapor/Sunum_Redroid_Hibrit_Analiz.pptx` (17 slayt, konuşmacı notlu).
 - Yeniden üretmek için: `make_figures.py` (proje .venv), `make_paper.py` / `make_slides.py` (python-docx + python-pptx gerekir).
+
+## Hoca geri bildirimi eklemeleri (2026-12-18)
+- `scripts/09_sdk_analysis.py` → `results/sdk_versions.csv`, `sdk_summary.{md,json}`: min/target/max SDK sınıf bazında. maxSdk yalnız 8 APK'da tanımlı.
+- `scripts/10_dynamic_diagnostics.py` → `results/dynamic_diagnostics.{md,json}`: 5 katlı gruplu CV (statik 0,883 = hibrit 0,883; dinamik 0,692±0,052; SDK hariç statik 0,875), sınıf bazında OOF F1, davranış oranları (SMS %45 çökme, %3,5 ağ).
+- Makale: Tablo 2 hiperparametreler, 7.5 SDK sürümleri (minSdk/targetSdk/maxSdk + SHAP açıklaması), 7.7 dinamik neden sınırlı. 14 sayfa.
+- Sunum: 3 yeni slayt (hiperparametreler, SDK/SHAP, dinamik neden) → 20 slayt. Yeni şekiller: figs/fig_sdk.png, figs/fig_cv.png.

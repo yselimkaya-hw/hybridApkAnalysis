@@ -400,6 +400,48 @@ notes(s, "Test kümesi eğitimde hiç görülmemiş geliştirici/paket grupları
          "tarafa dağılmıyor. Random Forest 0,899 Macro-F1 aldı. Zararlıların sadece yüzde 2'si Benign sanıldı. En zor sınıf "
          "Banking; 25 örneğin 5'i Adware ile karıştı.")
 
+# 10b. Hiperparametreler
+s = new_slide("Model hiperparametreleri", kicker="SONUÇLAR · MODELLER")
+hp = [
+    ("Parametre", "Random Forest", "XGBoost"),
+    ("Ağaç sayısı", "n_estimators = 400", "n_estimators = 400"),
+    ("Ağaç derinliği", "sınırsız (varsayılan)", "max_depth = 6"),
+    ("Öğrenme oranı", "—", "learning_rate = 0,05"),
+    ("Satır örnekleme", "bootstrap (varsayılan)", "subsample = 0,85"),
+    ("Öznitelik örnekleme", "max_features = sqrt (≈11 / bölme)", "colsample_bytree = 0,85"),
+    ("Kayıp / ölçüt", "gini (varsayılan)", "multi:softprob · mlogloss"),
+    ("Sınıf dengesi", "class_weight = balanced", "yok (eşit ağırlık)"),
+    ("Eksik değer", "medyan + eksiklik göstergesi", "yerel (sparsity-aware)"),
+    ("Tekrarlanabilirlik", "random_state = 42", "random_state = 42 · hist"),
+]
+tbl = s.shapes.add_table(len(hp), 3, Inches(0.6), Inches(1.8), Inches(8.3), Inches(4.9)).table
+for j, w in enumerate((2.3, 3.0, 3.0)):
+    tbl.columns[j].width = Inches(w)
+for i, row in enumerate(hp):
+    for j, val in enumerate(row):
+        c = tbl.cell(i, j)
+        c.fill.solid()
+        c.fill.fore_color.rgb = NAVY if i == 0 else (CARD if i % 2 else WHITE)
+        tf = c.text_frame
+        tf.margin_left = tf.margin_right = Inches(0.12)
+        p = tf.paragraphs[0]
+        r = p.add_run()
+        r.text = val
+        r.font.size = Pt(14)
+        r.font.name = FONT
+        r.font.bold = i == 0 or (j == 0) or (i == 7)
+        r.font.color.rgb = WHITE if i == 0 else (NAVY if j == 0 else TEXT)
+stat(s, 9.3, 1.85, 3.4, "0,760 / 0,600", "Banking recall\nRF / XGBoost", vsize=30, h=1.55)
+text(s, 9.3, 3.65, 3.4, 3.0, [
+    "Fark büyük ölçüde sınıf ağırlığından: RF az örnekli Banking'e ek ağırlık veriyor, XGBoost vermiyor.",
+    "Değerler önceden sabitlendi; test kümesi üzerinde hiperparametre araması yapılmadı.",
+], size=14, color=TEXT2, spacing=10)
+notes(s, "Random Forest 400 bağımsız ağacın oylaması: her ağaç bootstrap örneklemle ve her bölmede rastgele yaklaşık 11 "
+         "öznitelikle büyüyor, derinlik sınırsız. XGBoost ise 400 ağacı sırayla ekliyor, her ağaç öncekilerin hatasını düzeltiyor; "
+         "derinlik 6, öğrenme oranı 0,05, satır ve sütunların yüzde 85'i. En önemli fark sınıf ağırlığı: RF balanced kullanıyor, "
+         "XGBoost kullanmıyor. Bu yüzden XGBoost Banking'de geride kalıyor; recall 0,76'ya karşı 0,60. Hiperparametre araması "
+         "yapmadık, değerleri önceden sabitledik.")
+
 # 11. Ablation
 s = new_slide("Ablation: sinyal çoğunlukla statik", kicker="ÖNERİ 2 · ABLATION")
 rows = [r for r in csv.DictReader(open(ROOT / "results/ablation_results.csv", encoding="utf-8")) if r["model"] == "RandomForest"]
@@ -427,10 +469,10 @@ for i, r in enumerate(rows):
     pt = ser.points[i]
     pt.format.fill.solid()
     pt.format.fill.fore_color.rgb = GRAY if "Only" in r["subset"] and r["subset"] != "Static_Only" else BLUE
-stat(s, 8.6, 1.85, 4.1, "+0,005", "tam hibrit − yalnız statik\n(fark istatistiksel olarak belirsiz)", vsize=36, h=1.55)
-stat(s, 8.6, 3.55, 4.1, "0,684", "yalnız dinamik: şans düzeyinin\n(0,20) çok üstünde, bağımsız sinyal", vsize=36, h=1.55)
-text(s, 8.6, 5.35, 4.1, 1.4, "Gri: yalnız dinamik kümeler. İzole ağ, rastgele monkey ve 180 sn sınırı dinamik sinyali "
-     "zayıflatıyor olabilir.", size=13.5, color=TEXT2)
+stat(s, 8.6, 1.85, 4.1, "+0,005", "tam hibrit − yalnız statik\n(tek test katında)", vsize=36, h=1.55)
+stat(s, 8.6, 3.55, 4.1, "0,883 = 0,883", "5 katlı CV: statik = hibrit\n(std 0,015–0,022)", vsize=32, h=1.55)
+text(s, 8.6, 5.35, 4.1, 1.4, "Gri: yalnız dinamik kümeler (CV'de 0,692 ± 0,052). Nedenleri birkaç slayt sonra.",
+     size=13.5, color=TEXT2)
 notes(s, "Aynı bölme üzerinde yedi alt küme. Statik tek başına 0,894; tam hibrit 0,899. Fark çok küçük ve 185 örnekte "
          "anlamlı değil. Dinamik tek başına 0,684 ile anlamlı bir sinyal taşıyor ama statik görünüme ek katkısı sınırlı. "
          "Bunu dürüstçe raporluyoruz.")
@@ -461,13 +503,87 @@ bullets(s, 8.6, 1.95, 4.1, 3.5, [
     [("Adware: ", {"bold": True}), ("reklam SDK API'leri", {})],
     [("SMS: ", {"bold": True}), ("SEND_SMS / RECEIVE_SMS izinleri", {})],
     [("Gizleme: ", {"bold": True}), ("reflection, uzun Base64, su/root dizgeleri", {})],
-    [("Dikkat: ", {"bold": True}), ("SDK sürümlerinin etkisi veri seti dönem yanlılığına işaret edebilir", {})],
+    [("minSdk (4.) / targetSdk (7.): ", {"bold": True}), ("sonraki slayt", {})],
 ], size=15, gap=10)
-text(s, 8.6, 5.55, 4.1, 1.2, "İlk 20'nin tamamı statik; en etkili dinamik öznitelik (hassas dosya açma) ≈ 40. sırada. "
-     "Streamlit her tahmin için yerel SHAP tablosu gösterir.", size=13.5, color=TEXT2)
-notes(s, "SHAP sonuçları alan bilgisiyle tutarlı: Adware için reklam SDK'ları, SMS zararlıları için SMS izinleri, gizleme için "
-         "reflection ve Base64. Bir uyarı: SDK sürümlerinin yüksek etkisi, sınıfların farklı yıllarda toplanmasından gelen bir "
-         "yanlılık olabilir.")
+text(s, 8.6, 5.3, 4.1, 1.45, "SHAP = modelin kararda neye baktığı, nedensellik değil. Grup payı: statik %87,8 · strace %7,8 · "
+     "logcat %3,6. İlk dinamik öznitelik 41. sırada.", size=13.5, color=TEXT2)
+notes(s, "SHAP, her özniteliğin bir tahmini ortalamadan ne kadar uzaklaştırdığını Shapley değerleriyle ölçüyor. Yani 'model "
+         "karar verirken buna baktı' diyor, 'zararlılığın nedeni bu' demiyor. Sonuçlar alan bilgisiyle tutarlı: Adware için reklam "
+         "SDK'ları, SMS zararlıları için SMS izinleri, gizleme için reflection ve Base64. minSdk ve targetSdk'nın neden bu kadar "
+         "yukarıda olduğunu bir sonraki slaytta açıklıyorum.")
+
+# 12b. SDK sürümleri
+s = new_slide("SHAP neden targetSdk / minSdk'ya bakıyor?", kicker="ÖNERİ 1 · SDK SÜRÜMLERİ")
+sdk_rows = list(csv.DictReader(open(ROOT / "results/sdk_versions.csv", encoding="utf-8")))
+CL = ["Benign", "Adware", "Banking", "SMS", "Riskware"]
+cnt = {c: [0, 0, 0] for c in CL}
+for r in sdk_rows:
+    t = r["target_sdk"]
+    k = 0 if t in ("", "nan") else (1 if float(t) < 23 else 2)
+    cnt[r["label"]][k] += 1
+cd = CategoryChartData()
+cd.categories = CL
+for k, lab in enumerate(("tanımsız", "< 23 (izin kurulumda)", "≥ 23 (çalışma zamanı izni)")):
+    cd.add_series(lab, [round(100 * cnt[c][k] / sum(cnt[c]), 1) for c in CL])
+gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_STACKED_100, Inches(0.6), Inches(1.75), Inches(6.6), Inches(3.6), cd)
+ch = gf.chart
+style_chart(ch, legend=True, size=12)
+ch.category_axis.reverse_order = True
+ch.plots[0].gap_width = 45
+for ser, col in zip(ch.series, (GRAY, BLUE_L, BLUE_D)):
+    ser.format.fill.solid()
+    ser.format.fill.fore_color.rgb = col
+text(s, 0.6, 5.4, 6.6, 0.35, "targetSdkVersion dağılımı (% APK, 1.246 APK)", size=12, color=TEXT2, align=PP_ALIGN.CENTER)
+defs = [
+    ("minSdkVersion", "kurulabilecek en düşük API. Benign medyan 14 (Android 4.0), zararlılar 5–8 (Android 2.x)"),
+    ("targetSdkVersion", "hedeflenen API; Android güvenlik kısıtlarını buna göre uygular. < 23 → tehlikeli izinler kurulumda sorulmadan verilir"),
+    ("maxSdkVersion", "kurulabilecek en yüksek API; Android 2.0.1'den beri denetlenmiyor. 1.246 APK'nın yalnız 8'inde var → kullanılmadı"),
+]
+for i, (h, d) in enumerate(defs):
+    y = 1.8 + i * 1.12
+    rect(s, 7.55, y, 5.15, 1.0, CARD)
+    text(s, 7.75, y + 0.1, 4.8, 0.35, h, size=15, bold=True, color=NAVY)
+    text(s, 7.75, y + 0.43, 4.8, 0.55, d, size=12, color=TEXT2)
+stat(s, 7.55, 5.2, 2.5, "%0–4,5", "zararlılarda\ntargetSdk ≥ 23", vsize=28, h=1.5)
+stat(s, 10.2, 5.2, 2.5, "0,883→0,875", "SDK çıkarılınca\nCV Macro-F1", vsize=24, h=1.5)
+text(s, 0.6, 5.95, 6.6, 0.9, [[("İki neden birlikte: ", {"bold": True, "color": NAVY}),
+     ("(1) düşük targetSdk Android 6.0'ın çalışma zamanı izin modelinden kaçmanın yolu; (2) zararlılar eski dönemden, "
+      "Benign daha güncel → model kısmen 'uygulamanın yaşını' öğreniyor.", {})]], size=13, color=TEXT)
+notes(s, "Hocamızın sorusu: targetSdk neden SHAP'te çıkıyor? minSdk, uygulamanın kurulabileceği en düşük Android sürümü. "
+         "targetSdk, uygulamanın hedeflediği sürüm; Android yeni güvenlik kısıtlarını yalnız bu değeri yüksek olanlara uyguluyor. "
+         "Kritik eşik API 23, yani Android 6.0: bunun altını hedefleyen uygulama SEND_SMS gibi tehlikeli izinleri kurulumda, "
+         "kullanıcıya tek tek sormadan alıyor. Benign uygulamaların yarısı 23 ve üstünü hedeflerken zararlıların yüzde 5'ten azı "
+         "hedefliyor; Adware'in yüzde 71'i targetSdk'yı hiç yazmamış. Yani bu kısmen gerçek bir güvenlik sinyali, kısmen de "
+         "zararlıların eski dönemden olmasından gelen veri seti farkı. Modelden iki SDK özniteliğini çıkardığımızda çapraz "
+         "doğrulamada F1 yalnızca 0,883'ten 0,875'e düştü; yani model yalnız SDK'ya dayanmıyor. maxSdk ise sadece 8 APK'da "
+         "tanımlı, Android de artık denetlemiyor; bu yüzden kullanmadık.")
+
+# 12c. Dinamik neden sınırlı
+s = new_slide("Dinamik analiz neden katkı sağlamadı?", kicker="ANALİZ")
+why = [
+    ("%45", "SMS örneklerinde çökme", "Android 2.x için yazılmış zararlılar Android 11'de yük çalışmadan çöküyor (Riskware %35, Benign %12)"),
+    ("%3,5", "ağ kullanan SMS örneği", "SIM/modem yok, ağ kapalı → SMS gönderimi ve C2 iletişimi gerçekleşemiyor"),
+    ("0,460", "Banking dinamik F1", "monkey overlay/giriş ekranlarını aşamıyor; engelleyen 95 koşum eğitimden çıktı"),
+    ("%5–8", "overlay logu, her sınıfta", "aranan davranış tüm sınıflarda aynı düzeyde → ayırt edici değil"),
+    ("60 sn", "ikili göstergeler doyuyor", "süreyi uzatmak yeni davranış türü getirmiyor, yalnızca iz hacmini artırıyor"),
+    ("tekrar", "aynı bilgi statikte de var", "ağ/SMS/reflection zaten izin ve API olarak görülüyor; statik çökme olsa da eksiksiz"),
+]
+for i, (v, l, d) in enumerate(why):
+    x = 0.6 + (i % 3) * 4.1
+    y = 1.8 + (i // 3) * 2.45
+    rect(s, x, y, 3.85, 2.25, CARD)
+    text(s, x + 0.25, y + 0.15, 3.4, 0.6, v, size=30, bold=True, color=BLUE)
+    text(s, x + 0.25, y + 0.78, 3.4, 0.35, l, size=13.5, bold=True, color=NAVY)
+    text(s, x + 0.25, y + 1.17, 3.4, 1.0, d, size=12, color=TEXT2)
+text(s, 0.6, 6.75, 12.1, 0.4, "Gelecek: sahte DNS/HTTP (INetSim), modem/SMS taklidi, eski örnekler için eski Android imajı, hedefli UI otomasyonu, syscall n-gram.",
+     size=12.5, color=TEXT2)
+notes(s, "Dinamiğin katkı vermemesinin nedenlerini ölçtük. Bir: SMS zararlılarının yüzde 45'i, Riskware'in yüzde 35'i çalışma "
+         "sırasında çöküyor; bunlar Android 2 dönemi uygulamalar, Android 11'de yükü çalıştırmadan düşüyorlar. İki: konteynerde SIM "
+         "ve modem yok, ağ da güvenlik için kapalı; SMS örneklerinin sadece yüzde 3,5'i ağa çıkıyor. Üç: monkey rastgele tıklıyor, "
+         "bankacılık trojanlarının giriş ve overlay akışlarına ulaşamıyor; dinamik Banking F1 0,46. Dört: aradığımız overlay "
+         "davranışı her sınıfta aynı oranda. Beş: süreyi uzatmak işe yaramıyor, göstergeler ilk dakikada doyuyor. Altı: dinamikte "
+         "gördüğümüz davranışların çoğu statikte izin ve API olarak zaten var. Yani sorun yöntemden çok, güvenlik için kısıtladığımız "
+         "ortamdan kaynaklanıyor.")
 
 # 13. Süre karşılaştırması
 s = new_slide("60 / 180 / 300 sn: ne kadar gözlem yeterli?", kicker="ÖNERİ 3 · SÜRE")
@@ -544,7 +660,7 @@ notes(s, "Panel, eğitimdekiyle birebir aynı boru hattını kullanıyor; bu hoc
 # 16. Sınırlılıklar
 s = new_slide("Sınırlılıklar ve gelecek çalışma", kicker="TARTIŞMA")
 lim = [
-    ("Tek test katı", "185 örnek; katlar arası varyans raporlanmadı → çapraz doğrulama"),
+    ("Değerlendirme", "tek test katı + 5 katlı CV (std ≈ 0,02); hiperparametre araması yok → iç içe CV ile ayar"),
     ("İzole ağ", "C2 sunucusuna ulaşamayan örnekler yüklerini çalıştırmıyor olabilir → kontrollü sahte ağ servisleri"),
     ("Rastgele etkileşim", "monkey derin akışlara ulaşamıyor, overlay'lerde takılıyor → hedefli UI betikleri"),
     ("Banking dengesizliği", "122 örnek → PARTIAL koşumların başlatma kayıtlarıyla eğitime katılması"),
@@ -557,7 +673,7 @@ for i, (h, d) in enumerate(lim):
     rect(s, x, y, 5.95, 1.4, CARD)
     text(s, x + 0.3, y + 0.2, 5.4, 0.4, h, size=17, bold=True, color=NAVY)
     text(s, x + 0.3, y + 0.65, 5.4, 0.7, d, size=13.5, color=TEXT2)
-notes(s, "Sonuçlarımızın sınırlarını açıkça söylemek istiyoruz. En önemlileri: tek bir test katı, ağın kapalı olması nedeniyle "
+notes(s, "Sonuçlarımızın sınırlarını açıkça söylemek istiyoruz. En önemlileri: hiperparametre araması yapılmaması, ağın kapalı olması nedeniyle "
          "bazı zararlıların asıl davranışını göstermemesi ve monkey'in rastgele doğası. Her biri için olası bir sonraki adımı "
          "yanına yazdık.")
 

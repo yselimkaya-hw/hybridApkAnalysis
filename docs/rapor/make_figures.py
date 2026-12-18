@@ -252,7 +252,81 @@ def fig_duration():
     save(fig, "fig_sure.png")
 
 
+def fig_sdk():
+    """Sınıf bazında targetSdk kategorileri (%100 yığılmış) + minSdk kutu grafiği."""
+    rows = list(csv.DictReader(open(ROOT / "results" / "sdk_versions.csv")))
+    cats = {c: Counter() for c in CLASSES}
+    mins = {c: [] for c in CLASSES}
+    for r in rows:
+        c = r["label"]
+        t = r["target_sdk"]
+        if t in ("", "nan"):
+            cats[c]["yok"] += 1
+        elif float(t) < 23:
+            cats[c]["lt23"] += 1
+        else:
+            cats[c]["ge23"] += 1
+        if r["min_sdk"] not in ("", "nan"):
+            mins[c].append(float(r["min_sdk"]))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    parts = [("yok", "targetSdk tanımsız", GRAY), ("lt23", "targetSdk < 23 (izinler kurulumda)", ACCENT_LIGHT),
+             ("ge23", "targetSdk ≥ 23 (çalışma zamanı izni)", ACCENT_DARK)]
+    left = [0] * len(CLASSES)
+    for key, lab, col in parts:
+        vals = [100 * cats[c][key] / sum(cats[c].values()) for c in CLASSES]
+        a1.barh(CLASSES, vals, left=left, color=col, label=lab, edgecolor="white", linewidth=2, height=0.62)
+        for i, v in enumerate(vals):
+            if v >= 7:
+                a1.text(left[i] + v / 2, i, f"%{v:.0f}", ha="center", va="center", fontsize=9,
+                        color="white" if key == "ge23" else TEXT)
+        left = [l + v for l, v in zip(left, vals)]
+    a1.invert_yaxis()
+    a1.set_xlim(0, 100)
+    a1.set_xlabel("APK oranı (%)")
+    a1.set_title("targetSdkVersion", loc="left")
+    a1.legend(frameon=False, fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2)
+    bp = a2.boxplot([mins[c] for c in CLASSES], orientation="horizontal", patch_artist=True, widths=0.55,
+                    medianprops={"color": ACCENT_DARK, "linewidth": 2}, flierprops={"markersize": 3, "markeredgecolor": GRAY_DARK})
+    for b in bp["boxes"]:
+        b.set(facecolor=ACCENT_LIGHT, edgecolor=ACCENT)
+    a2.set_yticks(range(1, 6), CLASSES)
+    a2.invert_yaxis()
+    a2.set_xlabel("API seviyesi")
+    a2.set_title("minSdkVersion", loc="left")
+    a2.axvline(9, color=GRAY_DARK, ls="--", lw=1)
+    a2.text(9.3, 5.45, "API 9 (Android 2.3)", fontsize=8, color=TEXT2)
+    a2.xaxis.grid(True, color="#eeeeee")
+    a2.set_axisbelow(True)
+    fig.tight_layout()
+    save(fig, "fig_sdk.png")
+
+
+def fig_cv():
+    """5 katlı gruplu CV macro-F1 ortalama ± std."""
+    d = json.load(open(ROOT / "results" / "dynamic_diagnostics.json"))["cv"]
+    names = [("Static_Only", "Yalnız statik"), ("Static_Only_no_SDK", "Statik (SDK hariç)"),
+             ("Full_Hybrid", "Tam hibrit"), ("Full_Hybrid_no_SDK", "Hibrit (SDK hariç)"), ("Dynamic_Only", "Yalnız dinamik")]
+    fig, ax = plt.subplots(figsize=(8.5, 3.6))
+    ys = range(len(names))
+    for i, (k, lab) in enumerate(names):
+        m, s = d[k]["mean"], d[k]["std"]
+        col = GRAY if k == "Dynamic_Only" else ACCENT
+        ax.barh(i, m, xerr=s, color=col, height=0.6, error_kw={"ecolor": TEXT2, "capsize": 4, "lw": 1.2})
+        for f in d[k]["folds"]:
+            ax.plot(f, i, "o", ms=4, color=TEXT, alpha=0.55, zorder=3)
+        ax.text(m + s + 0.012, i, f"{m:.3f} ± {s:.3f}".replace(".", ","), va="center", fontsize=9.5, color=TEXT)
+    ax.set_yticks(list(ys), [n[1] for n in names])
+    ax.invert_yaxis()
+    ax.set_xlim(0.5, 1.02)
+    ax.set_xlabel("Macro-F1 (5 katlı gruplu çapraz doğrulama; noktalar = katlar)")
+    ax.xaxis.grid(True, color="#eeeeee")
+    ax.set_axisbelow(True)
+    save(fig, "fig_cv.png")
+
+
 if __name__ == "__main__":
+    fig_sdk()
+    fig_cv()
     fig_architecture()
     fig_run_status()
     fig_ablation()

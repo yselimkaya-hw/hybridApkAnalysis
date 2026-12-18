@@ -1,0 +1,66 @@
+[
+  {
+    "class": "Benign",
+    "n": 250,
+    "min_sdk_median": 14.0,
+    "min_sdk_le_9_pct": 24.0,
+    "target_sdk_missing_pct": 1.6,
+    "target_sdk_median": 23.0,
+    "target_sdk_ge_23_pct_of_declared": 50.4,
+    "max_sdk_declared_pct": 1.2,
+    "max_sdk_values": [
+      15,
+      23
+    ]
+  },
+  {
+    "class": "Adware",
+    "n": 250,
+    "min_sdk_median": 7.0,
+    "min_sdk_le_9_pct": 95.6,
+    "target_sdk_missing_pct": 71.2,
+    "target_sdk_median": 15.0,
+    "target_sdk_ge_23_pct_of_declared": 0.0,
+    "max_sdk_declared_pct": 0.0,
+    "max_sdk_values": []
+  },
+  {
+    "class": "Banking",
+    "n": 246,
+    "min_sdk_median": 8.0,
+    "min_sdk_le_9_pct": 79.3,
+    "target_sdk_missing_pct": 29.7,
+    "target_sdk_median": 17.0,
+    "target_sdk_ge_23_pct_of_declared": 3.5,
+    "max_sdk_declared_pct": 1.6,
+    "max_sdk_values": [
+      12,
+      15,
+      18
+    ]
+  },
+  {
+    "class": "SMS",
+    "n": 250,
+    "min_sdk_median": 5.0,
+    "min_sdk_le_9_pct": 96.4,
+    "target_sdk_missing_pct": 32.0,
+    "target_sdk_median": 7.0,
+    "target_sdk_ge_23_pct_of_declared": 0.0,
+    "max_sdk_declared_pct": 0.0,
+    "max_sdk_values": []
+  },
+  {
+    "class": "Riskware",
+    "n": 250,
+    "min_sdk_median": 8.0,
+    "min_sdk_le_9_pct": 73.2,
+    "target_sdk_missing_pct": 20.4,
+    "target_sdk_median": 21.0,
+    "target_sdk_ge_23_pct_of_declared": 4.5,
+    "max_sdk_declared_pct": 0.4,
+    "max_sdk_values": [
+      22
+    ]
+  }
+]

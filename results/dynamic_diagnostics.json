@@ -1,0 +1,124 @@
+{
+  "cv": {
+    "Static_Only": {
+      "mean": 0.8828,
+      "std": 0.0154,
+      "folds": [
+        0.8535,
+        0.8943,
+        0.8947,
+        0.8815,
+        0.8899
+      ]
+    },
+    "Static_Only_no_SDK": {
+      "mean": 0.8754,
+      "std": 0.0154,
+      "folds": [
+        0.8483,
+        0.8782,
+        0.8956,
+        0.8738,
+        0.881
+      ]
+    },
+    "Dynamic_Only": {
+      "mean": 0.6916,
+      "std": 0.0521,
+      "folds": [
+        0.7107,
+        0.6837,
+        0.7516,
+        0.5969,
+        0.7153
+      ]
+    },
+    "Full_Hybrid": {
+      "mean": 0.8829,
+      "std": 0.0221,
+      "folds": [
+        0.85,
+        0.8988,
+        0.8937,
+        0.8639,
+        0.9079
+      ]
+    },
+    "Full_Hybrid_no_SDK": {
+      "mean": 0.8808,
+      "std": 0.0184,
+      "folds": [
+        0.8505,
+        0.8897,
+        0.8945,
+        0.869,
+        0.9001
+      ]
+    }
+  },
+  "dynamic_only_per_class_f1": {
+    "Benign": 0.753,
+    "Adware": 0.693,
+    "Banking": 0.46,
+    "SMS": 0.786,
+    "Riskware": 0.8
+  },
+  "static_only_per_class_f1": {
+    "Benign": 0.932,
+    "Adware": 0.931,
+    "Banking": 0.72,
+    "SMS": 0.951,
+    "Riskware": 0.887
+  },
+  "behaviour_pct": {
+    "Ağ soketi açtı (inet_socket>0)": {
+      "Benign": 47.8,
+      "Adware": 31.8,
+      "Banking": 29.5,
+      "SMS": 3.5,
+      "Riskware": 53.0
+    },
+    "Dış IP'ye connect denedi": {
+      "Benign": 44.3,
+      "Adware": 30.8,
+      "Banking": 23.0,
+      "SMS": 3.5,
+      "Riskware": 53.0
+    },
+    "Shell komutu çalıştırdı": {
+      "Benign": 1.0,
+      "Adware": 1.5,
+      "Banking": 9.8,
+      "SMS": 0.0,
+      "Riskware": 8.5
+    },
+    "SMS/telefon logu": {
+      "Benign": 7.5,
+      "Adware": 1.5,
+      "Banking": 13.1,
+      "SMS": 24.8,
+      "Riskware": 38.0
+    },
+    "Overlay/erişilebilirlik logu": {
+      "Benign": 8.0,
+      "Adware": 6.0,
+      "Banking": 6.6,
+      "SMS": 5.9,
+      "Riskware": 5.0
+    },
+    "Fatal exception (çöktü)": {
+      "Benign": 12.4,
+      "Adware": 8.5,
+      "Banking": 21.3,
+      "SMS": 45.0,
+      "Riskware": 35.0
+    },
+    "SecurityException": {
+      "Benign": 0.5,
+      "Adware": 5.0,
+      "Banking": 0.8,
+      "SMS": 1.0,
+      "Riskware": 21.0
+    }
+  }
+}
